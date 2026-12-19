@@ -109,6 +109,12 @@ export function ReportTools({ lang, token }: { lang: Lang; token: string }) {
   const router = useRouter();
   const [confirm, setConfirm] = useState(false);
   const [msg, setMsg] = useState("");
+  const [mail, setMail] = useState<"" | "busy" | "ok" | "err" | "max">("");
+  async function email() {
+    setMail("busy");
+    const r = await fetch(`/api/sessions/${token}/email`, { method: "POST" }).catch(() => null);
+    setMail(r?.ok ? "ok" : r?.status === 429 ? "max" : "err");
+  }
   async function del() {
     const r = await fetch(`/api/sessions/${token}`, { method: "DELETE" }).catch(() => null);
     if (r?.ok) {
@@ -120,6 +126,7 @@ export function ReportTools({ lang, token }: { lang: Lang; token: string }) {
     <div className="no-print" style={{ marginTop: 28 }}>
       <div className="row">
         <button type="button" onClick={() => window.print()}>{t(["Scarica il report (PDF)", "Download the report (PDF)"])}</button>
+        <button type="button" className="ghost" onClick={email} disabled={mail === "busy" || mail === "ok"}>{t(["Inviamelo via email", "Email it to me"])}</button>
         {!confirm ? (
           <button type="button" className="ghost" onClick={() => setConfirm(true)}>{t(["Cancella i miei dati", "Delete my data"])}</button>
         ) : (
@@ -130,7 +137,10 @@ export function ReportTools({ lang, token }: { lang: Lang; token: string }) {
           </>
         )}
       </div>
-      <p className="note">{t(["Conserva questo link: è la chiave personale del tuo report.", "Keep this link safe: it is the personal key to your report."])}</p>
+      {mail === "ok" && <p className="note" role="status">{t(["Fatto: controlla la tua casella email (anche lo spam).", "Done: check your inbox (and spam folder)."])}</p>}
+      {mail === "err" && <p className="err" role="alert">{t(["L'email non è partita. Riprova più tardi.", "The email could not be sent. Please try again later."])}</p>}
+      {mail === "max" && <p className="err" role="alert">{t(["Hai già richiesto l'email più volte.", "You have already requested the email several times."])}</p>}
+      <p className="note">{t(["Ti abbiamo inviato il link anche via email. Conservalo: è la chiave personale del tuo report.", "We have also emailed you the link. Keep it safe: it is the personal key to your report."])}</p>
       {msg && <p className="err" role="alert">{msg}</p>}
     </div>
   );

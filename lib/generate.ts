@@ -2,6 +2,7 @@ import "server-only";
 import { db, SESSION_COLUMNS, type SessionRow } from "./db";
 import { generateFullReport } from "./ai";
 import { aiPayload } from "./scoring";
+import { sendFullEmail } from "./email";
 
 const STALE_MINUTES = 10;
 
@@ -31,6 +32,13 @@ export async function ensureFullReport(sessionId: string): Promise<"done" | "gen
     const payload = aiPayload(locked.lang, contact?.nome ?? "", locked.answers, locked.scores, followups);
     const report = await generateFullReport(locked.lang, payload, locked.scores.ikigai, locked.light_report);
     await db().from("sessions").update({ full_report: report, full_status: "done" }).eq("id", sessionId);
+    try {
+      const { data: extra } = await db().from("sessions").select("token_enc, full_email_at").eq("id", sessionId).maybeSingle();
+      if (!extra?.full_email_at && (await sendFullEmail({ sessionId, lang: locked.lang, code: locked.code, tokenEnc: extra?.token_enc ?? null }, report)))
+        await db().from("sessions").update({ full_email_at: new Date().toISOString() }).eq("id", sessionId);
+    } catch (e) {
+      console.error("Email report completo non inviata", e instanceof Error ? e.message : e);
+    }
     return "done";
   } catch (e) {
     console.error("Generazione report completo fallita", sessionId, e instanceof Error ? e.message : e);

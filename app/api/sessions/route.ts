@@ -5,6 +5,7 @@ import { aiPayload, computeScores } from "@/lib/scoring";
 import { generateFollowups } from "@/lib/ai";
 import { clientIp, hashIp, hashToken, newCode, newToken } from "@/lib/tokens";
 import { jsonError, sameOrigin } from "@/lib/http";
+import { seal } from "@/lib/secretbox";
 
 export const maxDuration = 60;
 const MAX_SESSIONS_PER_HOUR = 5;
@@ -26,7 +27,16 @@ export async function POST(req: Request) {
   const token = newToken();
   const { data: session, error } = await db()
     .from("sessions")
-    .insert({ token_hash: hashToken(token), code: newCode(), lang, answers, scores, consents, ip_hash: ipHash })
+    .insert({
+      token_hash: hashToken(token),
+      token_enc: process.env.TOKEN_ENC_KEY ? seal(token) : null,
+      code: newCode(),
+      lang,
+      answers,
+      scores,
+      consents,
+      ip_hash: ipHash,
+    })
     .select("id")
     .single();
   if (error || !session) return jsonError(500, "db");

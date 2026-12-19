@@ -13,6 +13,7 @@ Sito di orientamento personale: un questionario bilingue (IT/EN) di circa 8 minu
 | Database | Supabase (Postgres) in regione UE, RLS attivo, accesso solo dal server |
 | AI | API di Claude (`claude-opus-5-5`) solo lato server, con output strutturato |
 | Pagamenti | Stripe Checkout, sblocco solo dal webhook firmato |
+| Email | Resend: panoramica e report completo con il link personale |
 
 ## Come funziona
 
@@ -21,7 +22,7 @@ Sito di orientamento personale: un questionario bilingue (IT/EN) di circa 8 minu
 3. L'AI scrive tre domande di approfondimento, poi la panoramica gratuita.
 4. La persona riceve un **link personale** `/r/<token>`: nel database c'è solo l'hash del token.
 5. Per il report completo: conferma della rinuncia al recesso, Stripe Checkout, webhook `checkout.session.completed` → sessione pagata → generazione del report completo.
-6. Il report si scarica in PDF dalla stampa del browser. La persona può cancellare i propri dati dal report.
+6. Email automatiche (Resend): alla panoramica arriva il link personale con archetipo, frase guida e sintesi; dopo il pagamento arriva l'avviso che il report completo è pronto, con potenziale e percorso migliore. Dal report c'è anche "Inviamelo via email" (massimo 3 reinvii). Il report si scarica in PDF dalla stampa del browser. La persona può cancellare i propri dati dal report.
 7. `/area-riservata`: elenco sessioni, incassi, dettaglio report, export CSV (protetta da password).
 
 **Fallback AI**: le chiamate usano i fallback lato server dell'API (`server-side-fallback-2026-07-01`, `fallbacks: "default"`). Se il modello rifiuta una richiesta per una categoria di sicurezza, l'API la ripete su un modello di riserva.
@@ -30,7 +31,7 @@ Sito di orientamento personale: un questionario bilingue (IT/EN) di circa 8 minu
 
 ### 1. Supabase
 1. Crea un progetto su [supabase.com](https://supabase.com) in una **regione UE** (es. Frankfurt).
-2. SQL Editor → incolla ed esegui `supabase/migrations/001_init.sql`.
+2. SQL Editor → incolla ed esegui, in ordine, `supabase/migrations/001_init.sql` e `002_email.sql`.
 3. Project settings → API: copia `Project URL` e la `service_role` key.
 4. Facoltativo: attiva l'estensione `pg_cron` e la pulizia automatica dopo 24 mesi (riga in fondo alla migrazione).
 
@@ -43,10 +44,15 @@ Crea una API key su [console.anthropic.com](https://console.anthropic.com) e imp
 3. Per l'IVA: attiva Stripe Tax e metti `STRIPE_AUTOMATIC_TAX=true`, oppure valuta Stripe Managed Payments (Stripe fa da merchant of record).
 4. In locale: `stripe listen --forward-to localhost:3000/api/stripe/webhook`.
 
-### 4. Variabili d'ambiente
+### 4. Resend (email)
+1. Crea un account su [resend.com](https://resend.com) e aggiungi il tuo dominio (scegli la regione UE), poi inserisci i record DNS che ti indica (SPF, DKIM).
+2. Crea una API key con permesso di solo invio e imposta `RESEND_API_KEY`, `EMAIL_FROM` (es. `otherlives <report@tuodominio.it>`) e `TOKEN_ENC_KEY`.
+3. Senza queste variabili il sito funziona lo stesso, ma non invia email.
+
+### 5. Variabili d'ambiente
 Copia `.env.example` in `.env.local` e compila. Su Vercel: Project → Settings → Environment Variables. Le chiavi segrete non vanno mai nel codice.
 
-### 5. Avvio
+### 6. Avvio
 ```bash
 npm install
 npm run dev        # http://localhost:3000
@@ -54,13 +60,12 @@ npm run typecheck
 npm run build
 ```
 
-### 6. Deploy su Vercel
+### 7. Deploy su Vercel
 Importa il repository su Vercel, aggiungi le variabili d'ambiente, collega il dominio e aggiorna `NEXT_PUBLIC_SITE_URL`. Le route dell'AI usano fino a 300 secondi (`maxDuration`): sul piano Hobby il limite è più basso, serve il piano Pro.
 
 ## Prima del lancio
 - Completare titolare, P.IVA e contatti in `components/PrivacyText.tsx` e `app/termini/page.tsx`, e far validare i testi da un consulente privacy.
-- DPA con Vercel, Supabase, Anthropic e Stripe; registro dei trattamenti; DPIA (dati art. 9).
-- Invio del link al report via email (es. Resend), così la persona non lo perde.
+- DPA con Vercel, Supabase, Anthropic, Stripe e Resend; registro dei trattamenti; DPIA (dati art. 9).
 - Limite di richieste più robusto (es. Upstash) se arriva traffico.
 
 ## Struttura
