@@ -52,7 +52,8 @@ const obj = (properties: Record<string, JSONSchema>): JSONSchema => ({
   additionalProperties: false,
 });
 
-export const followupJsonSchema = obj({ domande: arr(S) });
+export const followupJsonSchema = obj({ domande: arr(obj({ domanda: S, opzioni: arr(S) })) });
+export type Followup = { q: string; options: string[] };
 
 const ikigaiScores = obj({ passione: I, vocazione: I, missione: I, professione: I });
 

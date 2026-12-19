@@ -19,22 +19,22 @@ export const contactSchema = z.object({
 export const answersSchema = z.object({
   situazione: idx("situazione"),
   studio: idx("studio"),
-  ruolo: text(200).optional().default(""),
-  vorrei: req(),
+  ruolo: idx("ruolo").optional(),
+  vorrei: multi("vorrei", 2, 1),
   bq0: likert, bq1: likert, bq2: likert, bq3: likert, bq4: likert,
   forze: multi("forze", 4, 1),
   att: multi("att", 4, 1),
-  flow: req(),
+  flow: multi("flow", 3, 1),
   cause: multi("cause", 3),
-  problema: req(),
+  problema: multi("problema", 2, 1),
   ancore: multi("ancore", 3, 1),
   forma: idx("forma"),
   basta: idx("basta").optional(),
-  ostacoli: text(500).optional().default(""),
+  ostacoli: multi("ostacoli", 2),
   controllo: idx("controllo").optional(),
-  vita1: req(400),
-  vita2: req(400),
-  vita3: req(400),
+  vita1: idx("vita"),
+  vita2: idx("vita"),
+  vita3: idx("vita"),
   soddisfazione: z.coerce.number().int().min(0).max(10),
 });
 
@@ -56,7 +56,7 @@ export const createSessionSchema = z.object({
 });
 
 export const followupAnswersSchema = z.object({
-  answers: z.array(req(1500)).min(1).max(3),
+  answers: z.array(z.number().int().min(0).max(9)).min(1).max(3),
 });
 
 export type Contact = z.infer<typeof contactSchema>;

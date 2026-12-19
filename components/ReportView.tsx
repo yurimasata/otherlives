@@ -180,7 +180,8 @@ export function ReportView({ lang, reportLang, holder, code, createdAt, scores, 
         <>
           <Section lab={t(["Tre futuri", "Three futures"])} title={t(["I prossimi cinque anni", "The next five years"])}>
             <div className="lives">
-              {[answers.vita1, answers.vita2, answers.vita3].map((txt, i) => {
+              {[answers.vita1, answers.vita2, answers.vita3].map((vi, i) => {
+                const txt = typeof vi === "number" ? t(OPTIONS.vita[vi] ?? ["", ""]) : String(vi ?? "");
                 const v = full.vite[i];
                 return (
                   <div className="life" key={i}>

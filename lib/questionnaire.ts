@@ -31,6 +31,12 @@ export const OPTIONS = {
   forma: [["Dipendente in azienda", "Employed in a company"], ["Libero professionista", "Freelance"], ["Imprenditore / startup", "Entrepreneur / startup"], ["Misto", "A mix"], ["Non so ancora", "Not sure yet"]],
   basta: [["Fino a 25.000 €", "Up to €25,000"], ["25–40.000 €", "€25–40,000"], ["40–70.000 €", "€40–70,000"], ["70–120.000 €", "€70–120,000"], ["Oltre 120.000 €", "Over €120,000"]],
   controllo: [["Quasi niente", "Almost nothing"], ["In parte", "Partly"], ["Molto", "A lot"], ["Quasi tutto", "Almost everything"]],
+  ruolo: [["Tecnologia e digitale", "Technology and digital"], ["Salute e cura", "Health and care"], ["Istruzione e formazione", "Education and training"], ["Arte, design e cultura", "Art, design and culture"], ["Comunicazione e marketing", "Communication and marketing"], ["Commercio e vendite", "Retail and sales"], ["Finanza e amministrazione", "Finance and administration"], ["Ingegneria e industria", "Engineering and industry"], ["Artigianato e manualità", "Crafts and trades"], ["Turismo e ristorazione", "Tourism and hospitality"], ["Pubblica amministrazione", "Public sector"], ["Sociale e no profit", "Social and non-profit"], ["Scienza e ricerca", "Science and research"], ["Benessere, sport e discipline olistiche", "Wellbeing, sport and holistic practices"], ["Altro", "Other"]],
+  vorrei: [["Insegnare e formare", "Teaching and training"], ["Avviare un'attività mia", "Starting my own business"], ["Fare un lavoro creativo", "Doing creative work"], ["Aiutare e prendermi cura delle persone", "Helping and caring for people"], ["Lavorare nella tecnologia", "Working in technology"], ["Lavorare da remoto o viaggiando", "Working remotely or while travelling"], ["Fare ricerca", "Doing research"], ["Lavorare a contatto con la natura", "Working close to nature"], ["Guidare un team o un progetto", "Leading a team or a project"], ["Scrivere e comunicare", "Writing and communicating"], ["Costruire con le mani", "Making things with my hands"], ["Cambiare completamente settore", "Switching to a completely new field"], ["Avere più tempo per me", "Having more time for myself"]],
+  flow: [["Creo qualcosa", "Creating something"], ["Imparo cose nuove", "Learning new things"], ["Risolvo un problema difficile", "Solving a hard problem"], ["Parlo e mi confronto con le persone", "Talking things through with people"], ["Spiego o insegno", "Explaining or teaching"], ["Mi muovo, faccio sport", "Moving, doing sport"], ["Organizzo e pianifico", "Organising and planning"], ["Scrivo", "Writing"], ["Progetto o disegno", "Designing or drawing"], ["Ascolto e aiuto qualcuno", "Listening to and helping someone"], ["Medito o pratico una disciplina", "Meditating or practising a discipline"], ["Lavoro con le mani", "Working with my hands"], ["Gioco o elaboro strategie", "Playing games or strategising"], ["Esploro luoghi nuovi", "Exploring new places"]],
+  problema: [["Bambini e ragazzi", "Children and teenagers"], ["Studenti", "Students"], ["Giovani adulti", "Young adults"], ["Famiglie", "Families"], ["Anziani", "Older people"], ["Persone in difficoltà", "People going through hard times"], ["Imprese e professionisti", "Businesses and professionals"], ["La mia comunità", "My community"], ["Ambiente e animali", "The environment and animals"], ["Chi vuole cambiare vita", "People who want to change their life"]],
+  ostacoli: [["Paura di sbagliare", "Fear of getting it wrong"], ["Soldi", "Money"], ["Tempo", "Time"], ["Non so da dove partire", "Not knowing where to start"], ["Mi mancano competenze", "Missing skills"], ["Impegni familiari", "Family commitments"], ["Il giudizio degli altri", "Other people's judgement"], ["L'età", "My age"], ["Il luogo in cui vivo", "Where I live"], ["Poca motivazione", "Low motivation"], ["Niente in particolare", "Nothing in particular"]],
+  vita: [["Stesso lavoro, più responsabilità", "Same job, more responsibility"], ["Stessa strada, con meno stress", "Same path, with less stress"], ["Dipendente in un altro settore", "Employed in a different field"], ["Libera professione", "Freelancing"], ["Un'impresa mia", "My own business"], ["Insegnamento e formazione", "Teaching and training"], ["Un lavoro creativo o artistico", "Creative or artistic work"], ["Al servizio di una causa", "Serving a cause"], ["Tornare a studiare", "Going back to study"], ["Vivere all'estero o in movimento", "Living abroad or on the move"], ["Una vita più lenta, nella natura", "A slower life, close to nature"], ["Ricerca e scienza", "Research and science"], ["Un progetto condiviso con altri", "A project shared with others"], ["Non lo so ancora", "I don't know yet"]],
 } as const satisfies Record<string, ReadonlyArray<Pair>>;
 
 export type OptionKey = keyof typeof OPTIONS;
@@ -74,6 +80,8 @@ export interface Field {
   def?: string;
   /** Solo per likert: [id, testo] */
   items?: ReadonlyArray<readonly [string, Pair]>;
+  /** Lista di opzioni da usare, se diversa dall'id del campo. */
+  opts?: OptionKey;
   /** Dato di contatto: salvato a parte e mai inviato all'AI (tranne il nome). */
   contact?: boolean;
 }
@@ -100,8 +108,8 @@ export const STEPS: Step[] = [
     fields: [
       { id: "situazione", label: ["Situazione attuale", "Current situation"], type: "select", required: true },
       { id: "studio", label: ["Titolo di studio", "Education"], type: "select", required: true },
-      { id: "ruolo", label: ["Cosa fai o cosa studi", "What you do or study"], type: "text" },
-      { id: "vorrei", label: ["Cosa vorresti fare davvero?", "What would you really like to do?"], type: "textarea", required: true, hint: ["Anche se ti sembra irrealizzabile.", "Even if it seems out of reach."] },
+      { id: "ruolo", label: ["In che ambito lavori o studi?", "What field do you work or study in?"], type: "select" },
+      { id: "vorrei", label: ["Cosa vorresti fare davvero?", "What would you really like to do?"], type: "chips", required: true, hint: ["Fino a 2, anche se ti sembra irrealizzabile.", "Up to 2, even if it seems out of reach."], max: 2 },
     ],
   },
   {
@@ -117,7 +125,7 @@ export const STEPS: Step[] = [
     intro: ["Le attività in cui il tempo scorre da sé.", "The activities where time flows by itself."],
     fields: [
       { id: "att", label: ["Come ti piacerebbe passare le giornate?", "How would you like to spend your days?"], type: "chips", required: true, hint: upTo(4), max: 4 },
-      { id: "flow", label: ["Quando perdi il senso del tempo, cosa stai facendo?", "When you lose track of time, what are you doing?"], type: "textarea", required: true },
+      { id: "flow", label: ["Quando perdi il senso del tempo, cosa stai facendo?", "When you lose track of time, what are you doing?"], type: "chips", required: true, hint: upTo(3), max: 3 },
     ],
   },
   {
@@ -125,7 +133,7 @@ export const STEPS: Step[] = [
     intro: ["Lo scopo si compie nella relazione con gli altri.", "Purpose is fulfilled in relation to others."],
     fields: [
       { id: "cause", label: ["Cause che ti stanno a cuore", "Causes you care about"], type: "chips", hint: upTo(3), max: 3 },
-      { id: "problema", label: ["Chi vorresti aiutare, e a fare cosa?", "Who would you like to help, and with what?"], type: "textarea", required: true },
+      { id: "problema", label: ["Chi vorresti aiutare?", "Who would you like to help?"], type: "chips", required: true, hint: upTo(2), max: 2 },
     ],
   },
   {
@@ -135,17 +143,17 @@ export const STEPS: Step[] = [
       { id: "ancore", label: ["Nel lavoro non rinunceresti mai a…", "At work you would never give up…"], type: "chips", required: true, hint: ["Scegline fino a 3.", "Pick up to 3."], max: 3 },
       { id: "forma", label: ["Come preferisci lavorare?", "How do you prefer to work?"], type: "select", required: true },
       { id: "basta", label: ["Reddito annuo che ti basterebbe per vivere bene", "Yearly income that would be enough to live well"], type: "select" },
-      { id: "ostacoli", label: ["Cosa ti frena oggi?", "What holds you back today?"], type: "text" },
+      { id: "ostacoli", label: ["Cosa ti frena oggi?", "What holds you back today?"], type: "chips", hint: upTo(2), max: 2 },
       { id: "controllo", label: ["Quanto di questo dipende da te?", "How much of it depends on you?"], type: "select" },
     ],
   },
   {
     name: ["Tre futuri", "Three futures"], title: ["Tre vite, cinque anni", "Three lives, five years"],
-    intro: ["Immagina tre versioni dei tuoi prossimi cinque anni. Una riga ciascuna basta.", "Imagine three versions of your next five years. One line each is enough."],
+    intro: ["Immagina tre versioni dei tuoi prossimi cinque anni e scegli quella che più le somiglia.", "Imagine three versions of your next five years and pick the closest match for each."],
     fields: [
-      { id: "vita1", label: ["Se continui così", "If you carry on as you are"], type: "text", required: true },
-      { id: "vita2", label: ["Se la tua strada attuale sparisse domani", "If your current path disappeared tomorrow"], type: "text", required: true },
-      { id: "vita3", label: ["Se soldi e giudizio degli altri non contassero", "If money and other people's opinions didn't matter"], type: "text", required: true },
+      { id: "vita1", label: ["Se continui così", "If you carry on as you are"], type: "select", opts: "vita", required: true },
+      { id: "vita2", label: ["Se la tua strada attuale sparisse domani", "If your current path disappeared tomorrow"], type: "select", opts: "vita", required: true },
+      { id: "vita3", label: ["Se soldi e giudizio degli altri non contassero", "If money and other people's opinions didn't matter"], type: "select", opts: "vita", required: true },
       { id: "soddisfazione", label: ["Soddisfazione per la tua vita oggi (0–10)", "Satisfaction with your life today (0–10)"], type: "range", def: "5" },
     ],
   },

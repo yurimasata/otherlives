@@ -20,8 +20,8 @@ export function Questionnaire({ lang }: { lang: Lang }) {
   const [step, setStep] = useState(0);
   const [phase, setPhase] = useState<Phase>("form");
   const [token, setToken] = useState<string | null>(null);
-  const [fq, setFq] = useState<string[]>([]);
-  const [fa, setFa] = useState<string[]>([]);
+  const [fq, setFq] = useState<{ q: string; options: string[] }[]>([]);
+  const [fa, setFa] = useState<(number | null)[]>([]);
   const [err, setErr] = useState("");
   const [last, setLast] = useState<string | null>(null);
   const top = useRef<HTMLElement | null>(null);
@@ -67,7 +67,7 @@ export function Questionnaire({ lang }: { lang: Lang }) {
       }
     }
     if (isConsent && CONSENTS.some(([id, , r]) => r && a[id] !== true)) m.push(t(["i tre consensi obbligatori", "the three required consents"]));
-    if (phase === "followups" && fq.some((_, i) => !fa[i]?.trim())) m.push(t(["le domande di approfondimento", "the follow-up questions"]));
+    if (phase === "followups" && fq.some((_, i) => fa[i] == null)) m.push(t(["le domande di approfondimento", "the follow-up questions"]));
     return [...new Set(m)];
   }
 
@@ -80,11 +80,11 @@ export function Questionnaire({ lang }: { lang: Lang }) {
       website: s("website"),
       contact: { nome: s("nome"), cognome: s("cognome"), email: s("email"), eta: Number(a.eta), citta: s("citta"), indirizzo: s("indirizzo") },
       answers: {
-        situazione: num("situazione"), studio: num("studio"), ruolo: s("ruolo"), vorrei: s("vorrei"),
+        situazione: num("situazione"), studio: num("studio"), ruolo: num("ruolo"), vorrei: arr("vorrei"),
         bq0: num("bq0"), bq1: num("bq1"), bq2: num("bq2"), bq3: num("bq3"), bq4: num("bq4"),
-        forze: arr("forze"), att: arr("att"), flow: s("flow"), cause: arr("cause"), problema: s("problema"),
-        ancore: arr("ancore"), forma: num("forma"), basta: num("basta"), ostacoli: s("ostacoli"), controllo: num("controllo"),
-        vita1: s("vita1"), vita2: s("vita2"), vita3: s("vita3"), soddisfazione: Number(a.soddisfazione ?? 5),
+        forze: arr("forze"), att: arr("att"), flow: arr("flow"), cause: arr("cause"), problema: arr("problema"),
+        ancore: arr("ancore"), forma: num("forma"), basta: num("basta"), ostacoli: arr("ostacoli"), controllo: num("controllo"),
+        vita1: num("vita1"), vita2: num("vita2"), vita3: num("vita3"), soddisfazione: Number(a.soddisfazione ?? 5),
       },
       consents: Object.fromEntries(CONSENTS.map(([id]) => [id, a[id] === true])),
     };
@@ -97,15 +97,15 @@ export function Questionnaire({ lang }: { lang: Lang }) {
     try {
       const r = await fetch("/api/sessions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload()) });
       if (!r.ok) { setPhase("form"); setErr(errorText(r.status)); return; }
-      const d: { token: string; followups: string[] } = await r.json();
+      const d: { token: string; followups: { q: string; options: string[] }[] } = await r.json();
       setToken(d.token);
       try { localStorage.setItem(LAST_KEY, d.token); sessionStorage.removeItem(DRAFT_KEY); } catch {}
-      if (d.followups.length) { setFq(d.followups); setFa(d.followups.map(() => "")); setPhase("followups"); }
+      if (d.followups.length) { setFq(d.followups); setFa(d.followups.map(() => null)); setPhase("followups"); }
       else await makeLight(d.token, []);
     } catch { setPhase("form"); setErr(ui(lang, "errGeneric")); }
   }
 
-  async function makeLight(tok: string, answers: string[]) {
+  async function makeLight(tok: string, answers: (number | null)[]) {
     setPhase("weaving"); scrollTop();
     try {
       const r = await fetch(`/api/sessions/${tok}/light`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ answers }) });
@@ -142,7 +142,7 @@ export function Questionnaire({ lang }: { lang: Lang }) {
   const idx = phase === "followups" ? total - 1 : step;
   const title = phase === "followups" ? t(["Tre domande solo per te", "Three questions just for you"]) : isConsent ? t(["Privacy e consenso", "Privacy and consent"]) : t(current!.title);
   const intro = phase === "followups"
-    ? t(["L'AI ha letto le tue risposte e vuole capire meglio alcuni punti. Bastano poche righe.", "The AI has read your answers and wants to understand a few points better. A few lines are enough."])
+    ? t(["L'AI ha letto le tue risposte e vuole capire meglio alcuni punti. Scegli la risposta più vicina a te.", "The AI has read your answers and wants to understand a few points better. Pick the answer closest to you."])
     : isConsent
       ? t(["Leggi l'informativa e scegli cosa autorizzare. Serve prima che l'AI legga le tue risposte.", "Read the privacy notice and choose what to authorise. This comes before the AI reads your answers."])
       : t(current!.intro);
@@ -177,10 +177,17 @@ export function Questionnaire({ lang }: { lang: Lang }) {
                   ))}
                 </>
               )}
-              {phase === "followups" && fq.map((q, i) => (
+              {phase === "followups" && fq.map((f, i) => (
                 <div className="q" key={i}>
-                  <span className="ai-q">{q}</span>
-                  <div><textarea aria-label={q} style={{ minHeight: 76 }} maxLength={1500} value={fa[i] ?? ""} onChange={(e) => { const v = [...fa]; v[i] = e.target.value; setFa(v); setErr(""); }} /></div>
+                  <span className="ai-q">{f.q}</span>
+                  <div className="chips" role="radiogroup" aria-label={f.q}>
+                    {f.options.map((o, j) => (
+                      <label className="chip" key={j}>
+                        <input type="radio" name={`fq${i}`} checked={fa[i] === j} onChange={() => { const v = [...fa]; v[i] = j; setFa(v); setErr(""); }} />
+                        <span>{o}</span>
+                      </label>
+                    ))}
+                  </div>
                 </div>
               ))}
               <p className="err" role="alert">{err}</p>
@@ -232,7 +239,7 @@ function FieldView({ f, lang, a, set, setErr }: { f: Field; lang: Lang; a: State
     return row(
       <select aria-label={label} value={String(v)} onChange={(e) => set(f.id, e.target.value === "" ? "" : Number(e.target.value))}>
         <option value="">{ui(lang, "choose")}</option>
-        {OPTIONS[f.id as OptionKey].map((o, i) => <option key={i} value={i}>{t(o)}</option>)}
+        {OPTIONS[f.opts ?? (f.id as OptionKey)].map((o, i) => <option key={i} value={i}>{t(o)}</option>)}
       </select>,
     );
   if (f.type === "range")

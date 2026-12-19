@@ -23,7 +23,7 @@ export interface SessionRow {
   answers: Answers;
   scores: Scores;
   consents: Consents;
-  followups: string[];
+  followups: { q: string; options: string[] }[];
   followup_answers: string[] | null;
   light_report: LightReport | null;
   full_report: FullReport | null;

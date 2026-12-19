@@ -56,7 +56,7 @@ export async function POST(req: Request) {
     return jsonError(500, "db");
   }
 
-  let followups: string[] = [];
+  let followups: { q: string; options: string[] }[] = [];
   try {
     followups = await generateFollowups(lang, aiPayload(lang, contact.nome, answers, scores));
     await db().from("sessions").update({ followups }).eq("id", session.id);

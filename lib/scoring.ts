@@ -10,7 +10,6 @@ export interface Scores {
 }
 
 const clamp = (x: number) => Math.max(5, Math.min(100, Math.round(x)));
-const len = (s?: string) => Math.min(30, (s ?? "").length / 6);
 const pct = (v: number) => Math.round(((v - 1) / 4) * 100);
 
 /** Punteggi indicativi calcolati senza AI (l'AI può correggere quelli ikigai). */
@@ -19,9 +18,9 @@ export function computeScores(a: Answers): Scores {
   const formaBonus = [15, 12, 10, 12, 5][a.forma] ?? 5;
   const situazioneBonus = [0, 4, 5].includes(a.situazione) ? 0 : 15;
   const ikigai = {
-    passione: clamp(25 + att.length * 8 + len(a.flow) + len(a.vorrei) / 2),
-    vocazione: clamp(25 + a.forze.length * 10 + len(a.ruolo)),
-    missione: clamp(20 + a.cause.length * 10 + len(a.problema)),
+    passione: clamp(25 + att.length * 8 + a.flow.length * 6 + a.vorrei.length * 5),
+    vocazione: clamp(25 + a.forze.length * 10 + (a.ruolo != null ? 10 : 0)),
+    missione: clamp(20 + a.cause.length * 10 + a.problema.length * 8),
     professione: clamp(30 + formaBonus + situazioneBonus),
   };
   const riasec = Object.fromEntries(
@@ -42,8 +41,9 @@ export function aiPayload(lang: Lang, nome: string, a: Answers, scores: Scores, 
     for (const f of step.fields) {
       if (f.contact || f.type === "likert") continue;
       const v = (a as Record<string, unknown>)[f.id];
-      if (f.type === "select") out[f.id] = optionLabel(lang, f.id as OptionKey, v as number | undefined);
-      else if (f.type === "chips") out[f.id] = (v as number[]).map((i) => optionLabel(lang, f.id as OptionKey, i));
+      const key = f.opts ?? (f.id as OptionKey);
+      if (f.type === "select") out[f.id] = optionLabel(lang, key, v as number | undefined);
+      else if (f.type === "chips") out[f.id] = (v as number[]).map((i) => optionLabel(lang, key, i));
       else out[f.id] = v;
     }
   }

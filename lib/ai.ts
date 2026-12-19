@@ -1,7 +1,7 @@
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
-import { followupJsonSchema, fullJsonSchema, fullReportZ, lightJsonSchema, lightReportZ, type FullReport, type LightReport } from "./report";
+import { type Followup, followupJsonSchema, fullJsonSchema, fullReportZ, lightJsonSchema, lightReportZ, type FullReport, type LightReport } from "./report";
 import { langName, methodText } from "./scoring";
 import type { Lang } from "./questionnaire";
 
@@ -55,13 +55,17 @@ async function askJson<T>(
 
 const preamble = (lang: Lang) => `Sei il motore di analisi di otherlives, un servizio di orientamento personale. ${methodText(lang)}`;
 
-export async function generateFollowups(lang: Lang, payload: unknown): Promise<string[]> {
+export async function generateFollowups(lang: Lang, payload: unknown): Promise<Followup[]> {
   const prompt = `${preamble(lang)}
-Leggi le risposte e scrivi esattamente 3 domande di approfondimento personali, rivolte alla persona con il "tu" (in inglese "you"), brevi (massimo 22 parole), aperte, sui punti più incerti o contraddittori. Ognuna deve nascere da una radice diversa, senza nominarla. Non ripetere domande già fatte. Non chiedere dati sanitari.
+Leggi le risposte e scrivi esattamente 3 domande di approfondimento personali, rivolte alla persona con il "tu" (in inglese "you"), brevi (massimo 20 parole), sui punti più incerti o contraddittori. Ognuna deve nascere da una radice diversa, senza nominarla. Non ripetere domande già fatte. Non chiedere dati sanitari.
+Ogni domanda è a risposta chiusa: dai esattamente 4 opzioni brevi (massimo 8 parole ciascuna), diverse tra loro e plausibili per questa persona, che coprano posizioni davvero diverse.
 LINGUA DELLE DOMANDE: ${langName(lang)}.
 Risposte (JSON): ${JSON.stringify(payload)}`;
-  const r = await askJson(prompt, followupJsonSchema, z.object({ domande: z.array(z.string()) }), { effort: "low", maxTokens: 4000 });
-  return r.domande.map((d) => d.trim()).filter(Boolean).slice(0, 3);
+  const r = await askJson(prompt, followupJsonSchema, z.object({ domande: z.array(z.object({ domanda: z.string(), opzioni: z.array(z.string()) })) }), { effort: "low", maxTokens: 4000 });
+  return r.domande
+    .map((d) => ({ q: d.domanda.trim(), options: d.opzioni.map((o) => o.trim()).filter(Boolean).slice(0, 4) }))
+    .filter((d) => d.q && d.options.length >= 2)
+    .slice(0, 3);
 }
 
 export async function generateLightReport(lang: Lang, payload: unknown, ikigaiHint: unknown): Promise<LightReport> {
@@ -87,7 +91,7 @@ Analizza le risposte alla luce di ogni radice e mettile in relazione con gli sco
 - radici: tutte e nove le radici, nell'ordine dato, con il loro nome come dato, ciascuna con 1-2 frasi su cosa dice in concreto a questa persona.
 - ikigai: punteggi 0-100 e 3 voci per ciascun cerchio (ami, bravo, mondo, pagato).
 - interessi_lettura (2 frasi sul codice RIASEC e gli ambienti adatti), personalita_lettura (3 frasi, tono non clinico), valori_lettura (2 frasi sulle cose a cui non rinuncia).
-- vite: commenta le tre vite che la persona ha scritto, nello stesso ordine: titolo breve, 2 frasi, risonanza 0-100.
+- vite: commenta le tre vite che la persona ha scelto, nello stesso ordine: titolo breve, 2 frasi, risonanza 0-100.
 - forze: 4 punti di forza. rischi: 3 aree di attenzione.
 - percorsi: esattamente 3 percorsi realistici per età, situazione e risposte, ordinati per compatibilità (0-100): anche ruoli ibridi, progetti o combinazioni, non solo nomi di mestieri. Per ciascuno: 2-3 radici che lo sostengono, perché (2 frasi), un primo passo concreto.
 - previsione a 1, 3 e 5 anni: un'indicazione plausibile se la persona segue il percorso migliore, non una promessa.

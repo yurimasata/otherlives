@@ -28,7 +28,7 @@ export async function ensureFullReport(sessionId: string): Promise<"done" | "gen
   }
   try {
     const { data: contact } = await db().from("contacts").select("nome").eq("session_id", sessionId).maybeSingle();
-    const followups = locked.followups.map((q, i) => ({ q, a: locked.followup_answers?.[i] ?? "" }));
+    const followups = locked.followups.map((f, i) => ({ q: f.q, a: locked.followup_answers?.[i] ?? "" }));
     const payload = aiPayload(locked.lang, contact?.nome ?? "", locked.answers, locked.scores, followups);
     const report = await generateFullReport(locked.lang, payload, locked.scores.ikigai, locked.light_report);
     await db().from("sessions").update({ full_report: report, full_status: "done" }).eq("id", sessionId);
