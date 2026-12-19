@@ -4,6 +4,7 @@ import "./globals.css";
 import { getLang } from "@/lib/lang";
 import { ui } from "@/lib/ui";
 import { LangToggle } from "@/components/LangToggle";
+import { SideMenu } from "@/components/SideMenu";
 
 export const metadata: Metadata = {
   title: "otherlives",
@@ -13,6 +14,14 @@ export const viewport: Viewport = { themeColor: "#ffb3c1", colorScheme: "dark" }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const lang = await getLang();
+  const en = lang === "en";
+  const links = [
+    { href: "/#sessione", label: ui(lang, "navQ") },
+    { href: "/metodo", label: ui(lang, "navM") },
+    { href: "/founder", label: ui(lang, "navF") },
+    { href: "/privacy", label: "Privacy" },
+    { href: "/termini", label: ui(lang, "terms") },
+  ];
   return (
     <html lang={lang}>
       <head>
@@ -32,6 +41,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <Link href="/founder">{ui(lang, "navF")}</Link>
             </nav>
             <LangToggle lang={lang} />
+            <SideMenu links={links} labels={{ open: en ? "Open menu" : "Apri il menu", close: en ? "Close menu" : "Chiudi il menu", title: en ? "Menu" : "Menu" }} />
           </div>
         </header>
         {children}

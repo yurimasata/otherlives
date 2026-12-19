@@ -185,3 +185,18 @@ button,.btn,.chip span,.opts span,nav a{touch-action:manipulation;-webkit-tap-hi
   .diff div{padding-right:0}
   footer .row{flex-direction:column;align-items:flex-start}
 }
+
+/* --- menu laterale --- */
+.burger{display:none;width:44px;min-height:44px;padding:0;border-radius:50%;background:var(--onp);color:var(--pink);justify-content:center}
+.burger svg{width:20px;height:20px}
+.drawer-bg{position:fixed;inset:0;background:#000b;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
+.drawer{position:fixed;top:0;bottom:0;right:0;width:min(84vw,340px);background:var(--pink);color:var(--onp);z-index:31;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;padding:16px 22px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;visibility:hidden}
+.drawer.on{transform:none;visibility:visible}.drawer-bg.on{opacity:1;pointer-events:auto}
+.drawer .top{display:flex;justify-content:space-between;align-items:center;min-height:44px;margin-bottom:18px}
+.drawer .x{width:44px;min-height:44px;padding:0;border-radius:50%;background:var(--onp);color:var(--pink);justify-content:center;font-size:22px}
+.drawer nav{display:flex;flex-direction:column;gap:0;margin:0;padding:0;order:0;flex:none;overflow:visible}
+.drawer nav a{font-weight:900;font-size:30px;letter-spacing:-.02em;text-transform:uppercase;padding:12px 0;border-radius:0;border-bottom:1.5px solid #1e1e1e33;white-space:normal}
+.drawer nav a:hover,.drawer nav a:focus-visible{background:transparent;color:var(--onp);text-decoration:underline}
+.drawer .lab{color:#5a3a41;margin-top:auto;padding-top:24px}
+@media(prefers-reduced-motion:reduce){.drawer,.drawer-bg{transition:none}}
+@media(max-width:860px){header .wrap>nav{display:none}.burger{display:inline-flex}.lang{margin-inline-start:auto}}
