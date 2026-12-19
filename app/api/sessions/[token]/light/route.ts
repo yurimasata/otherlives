@@ -1,0 +1,37 @@
+import { NextResponse } from "next/server";
+import { db } from "@/lib/db";
+import { followupAnswersSchema } from "@/lib/validation";
+import { aiPayload } from "@/lib/scoring";
+import { generateLightReport, AiError } from "@/lib/ai";
+import { jsonError, sameOrigin, sessionByToken } from "@/lib/http";
+
+export const maxDuration = 120;
+
+// Salva le risposte di approfondimento e genera la panoramica gratuita (una sola volta).
+export async function POST(req: Request, { params }: { params: Promise<{ token: string }> }) {
+  if (!sameOrigin(req)) return jsonError(403, "origin");
+  const s = await sessionByToken((await params).token);
+  if (!s) return jsonError(404, "not_found");
+  if (s.light_report) return NextResponse.json({ ok: true });
+
+  const body = await req.json().catch(() => ({}));
+  let followupAnswers: string[] = [];
+  if (s.followups.length) {
+    const parsed = followupAnswersSchema.safeParse(body);
+    if (!parsed.success || parsed.data.answers.length !== s.followups.length) return jsonError(400, "invalid");
+    followupAnswers = parsed.data.answers;
+  }
+
+  const { data: contact } = await db().from("contacts").select("nome").eq("session_id", s.id).maybeSingle();
+  const followups = s.followups.map((q, i) => ({ q, a: followupAnswers[i] ?? "" }));
+  try {
+    const light = await generateLightReport(s.lang, aiPayload(s.lang, contact?.nome ?? "", s.answers, s.scores, followups), s.scores.ikigai);
+    const { error } = await db().from("sessions").update({ light_report: light, followup_answers: followupAnswers }).eq("id", s.id).is("light_report", null);
+    if (error) return jsonError(500, "db");
+    return NextResponse.json({ ok: true });
+  } catch (e) {
+    if (e instanceof AiError && e.kind === "rate_limited") return jsonError(503, "ai_busy");
+    console.error("Panoramica non generata", e instanceof Error ? e.message : e);
+    return jsonError(502, "ai");
+  }
+}
