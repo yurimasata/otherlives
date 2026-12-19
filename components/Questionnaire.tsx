@@ -184,13 +184,15 @@ export function Questionnaire({ lang }: { lang: Lang }) {
                 </div>
               ))}
               <p className="err" role="alert">{err}</p>
-              <div className="row">
+              <div className="row actions">
                 {phase !== "followups" && <button className="ghost" type="button" onClick={prev} disabled={step === 0}>{ui(lang, "back")}</button>}
                 <button type="submit">{lastStep ? ui(lang, "generate") : ui(lang, "next")}</button>
-                {last && step === 0 && phase === "form" && (
-                  <button className="ghost" type="button" onClick={() => router.push(`/r/${last}`)}>{ui(lang, "last")}</button>
-                )}
               </div>
+              {last && step === 0 && phase === "form" && (
+                <div className="row" style={{ marginTop: 14 }}>
+                  <button className="ghost" type="button" onClick={() => router.push(`/r/${last}`)}>{ui(lang, "last")}</button>
+                </div>
+              )}
             </form>
           </div>
         </div>

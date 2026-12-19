@@ -141,3 +141,47 @@ html[lang=it] [data-lang=en],html[lang=en] [data-lang=it]{display:none!important
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   section{break-inside:avoid}
 }
+
+/* --- mobile --- */
+html{-webkit-text-size-adjust:100%}
+button,.btn,.chip span,.opts span,nav a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(max-width:700px){
+  .wrap{padding:0 16px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+  header .wrap{gap:8px 12px;min-height:52px;padding-block:6px 0}
+  .logo{font-size:21px}
+  .lang{margin-inline-start:auto}
+  nav{order:3;flex:1 0 100%;margin:0 -16px;padding:0 10px 6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:2px}
+  nav::-webkit-scrollbar{display:none}
+  nav a{white-space:nowrap;padding:7px 12px;font-size:14px}
+  .hero{padding-block:22px 26px}
+  .mega{letter-spacing:-.05em}
+  .lead{font-size:17px}
+  section{padding-block:32px}
+  h2{font-size:clamp(26px,8vw,34px)}
+  .q{padding:12px 0;gap:8px}
+  .q.l{gap:10px}
+  .opts{justify-content:space-between;gap:4px}
+  .opts span{width:48px;height:48px}
+  .chips{gap:6px}
+  .chip span{min-height:44px;padding:0 14px}
+  .consent{padding:12px 0}
+  .privacy{max-height:200px}
+  .actions{position:sticky;bottom:0;z-index:4;background:var(--bg);margin:0 -16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);flex-wrap:nowrap}
+  .actions button{flex:1;justify-content:center;padding:0 12px}
+  .actions button.ghost{flex:0 1 auto}
+  .idcard{padding:20px;border-radius:18px}
+  .statement{font-size:22px}
+  .street{margin-top:28px;padding-top:20px}
+  .street>.row{flex-direction:column;align-items:flex-start;gap:2px}
+  .hb div{grid-template-columns:minmax(0,1fr) 2.4em;gap:4px 10px}
+  .hb div>span:first-child{grid-column:1/-1}
+  .hb div i{grid-column:1}
+  .eq{height:190px;gap:8px}
+  .eq .b span{font-size:17px;top:8px}
+  .eq .n{font-size:11.5px}
+  .bigcode{font-size:56px!important}
+  .unlock{padding:20px;border-radius:18px}
+  .time div{padding-right:0;padding-bottom:6px}
+  .diff div{padding-right:0}
+  footer .row{flex-direction:column;align-items:flex-start}
+}
