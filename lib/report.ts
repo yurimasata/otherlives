@@ -37,6 +37,7 @@ export const fullReportZ = z.object({
     .transform((a) => a.slice(0, 3)),
   previsione: z.object({ anno1: str, anno3: str, anno5: str }),
   piano90: z.array(z.object({ periodo: str, azione: str })),
+  mente: z.object({ lettura: str, condizioni: z.array(str).transform((a) => a.slice(0, 4)), leva: str }),
   indicatore_futuro: z.object({ potenziale: score, spiegazione: str }),
 });
 export type FullReport = z.infer<typeof fullReportZ>;
@@ -82,5 +83,6 @@ export const fullJsonSchema = obj({
   percorsi: arr(obj({ titolo: S, radici: S, perche: S, compatibilita: I, primo_passo: S })),
   previsione: obj({ anno1: S, anno3: S, anno5: S }),
   piano90: arr(obj({ periodo: S, azione: S })),
+  mente: obj({ lettura: S, condizioni: arr(S), leva: S }),
   indicatore_futuro: obj({ potenziale: I, spiegazione: S }),
 });

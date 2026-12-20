@@ -90,6 +90,7 @@ export function UnlockOrWait({ lang, token, paid, hasFull, justPaid, priceLabel 
       </div>
       <ul>
         <li>{t(["Cosa ti dice ciascuna delle nove radici", "What each of the nine roots tells you"])}</li>
+        <li>{t(["Come funziona la tua mente, secondo le neuroscienze", "How your mind works, through the lens of neuroscience"])}</li>
         <li>{t(["Tre percorsi spiegati, con compatibilità e primo passo", "Three paths explained, with fit and a first step"])}</li>
         <li>{t(["I tuoi tre futuri commentati e i segnali a 1, 3 e 5 anni", "Your three futures reviewed and signals at 1, 3 and 5 years"])}</li>
         <li>{t(["Il tuo potenziale e un piano di 90 giorni", "Your potential and a 90-day plan"])}</li>

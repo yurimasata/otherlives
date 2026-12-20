@@ -13,7 +13,6 @@ export const contactSchema = z.object({
   email: z.string().trim().toLowerCase().email().max(200),
   eta: z.coerce.number().int().min(14).max(99),
   citta: req(120),
-  indirizzo: text(200).optional().default(""),
 });
 
 export const answersSchema = z.object({
@@ -23,6 +22,13 @@ export const answersSchema = z.object({
   vorrei: multi("vorrei", 2, 1),
   bq0: likert, bq1: likert, bq2: likert, bq3: likert, bq4: likert,
   forze: multi("forze", 4, 1),
+  cronotipo: idx("cronotipo"),
+  spinta: idx("spinta"),
+  esplora: idx("esplora"),
+  pressione: idx("pressione"),
+  attenzione: idx("attenzione"),
+  energia: multi("energia", 2, 1),
+  crescita: idx("crescita"),
   att: multi("att", 4, 1),
   flow: multi("flow", 3, 1),
   cause: multi("cause", 3),

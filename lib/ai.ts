@@ -53,7 +53,7 @@ async function askJson<T>(
   return parsed.data;
 }
 
-const preamble = (lang: Lang) => `Sei il motore di analisi di otherlives, un servizio di orientamento personale. ${methodText(lang)}`;
+const preamble = (lang: Lang) => `Sei il motore di analisi di Alternative Life, un servizio di orientamento personale. ${methodText(lang)}`;
 
 export async function generateFollowups(lang: Lang, payload: unknown): Promise<Followup[]> {
   const prompt = `${preamble(lang)}
@@ -70,7 +70,7 @@ Risposte (JSON): ${JSON.stringify(payload)}`;
 
 export async function generateLightReport(lang: Lang, payload: unknown, ikigaiHint: unknown): Promise<LightReport> {
   const prompt = `${preamble(lang)}
-Scrivi la versione gratuita (panoramica) del report otherlives: breve, concreta, calda ma onesta, rivolta alla persona con il "tu". Nessun linguaggio clinico, nessuna diagnosi. Dai peso alle risposte di approfondimento.
+Scrivi la versione gratuita (panoramica) del report Alternative Life: breve, concreta, calda ma onesta, rivolta alla persona con il "tu". Nessun linguaggio clinico, nessuna diagnosi. Dai peso alle risposte di approfondimento.
 - archetipo: nome di 2-4 parole evocative e descrizione di 2 frasi.
 - frase_guida: una frase in prima persona che sintetizza lo scopo della persona.
 - sintesi: 3 frasi.
@@ -96,6 +96,7 @@ Analizza le risposte alla luce di ogni radice e mettile in relazione con gli sco
 - percorsi: esattamente 3 percorsi realistici per età, situazione e risposte, ordinati per compatibilità (0-100): anche ruoli ibridi, progetti o combinazioni, non solo nomi di mestieri. Per ciascuno: 2-3 radici che lo sostengono, perché (2 frasi), un primo passo concreto.
 - previsione a 1, 3 e 5 anni: un'indicazione plausibile se la persona segue il percorso migliore, non una promessa.
 - piano90: 3 fasi con etichetta del periodo (es. "Settimane 1-4") e azione concreta.
+- mente: leggi le risposte della lente neuroscientifica (cronotipo, spinta, esplora, pressione, attenzione, energia, crescita). lettura: 3 frasi su come funziona la mente della persona, tono non clinico; condizioni: 3 condizioni ideali concrete (orari, ritmo, ambiente); leva: 1 frase sulla leva motivazionale più forte. Usa queste risposte anche per rendere percorsi e piano di 90 giorni compatibili con i ritmi, la motivazione e l'attenzione della persona. Presentale come spunti ispirati alla ricerca, non come misure del cervello né come diagnosi.
 - indicatore_futuro: potenziale 0-100 e 2 frasi su quanto la persona è vicina al proprio scopo e cosa la sbloccherebbe.
 LINGUA DI TUTTI I TESTI: ${langName(lang)}. Le chiavi JSON restano come nello schema.
 Punteggi ikigai indicativi: ${JSON.stringify(ikigaiHint)}.

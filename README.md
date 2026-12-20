@@ -1,6 +1,6 @@
-# otherlives
+# Alternative Life
 
-Sito di orientamento personale: un questionario bilingue (IT/EN) di circa 8 minuti, il **metodo otherlives** (nove radici filosofiche più strumenti moderni) e un report scritto dall'AI, l'**otherlives ID**.
+Sito di orientamento personale: un questionario bilingue (IT/EN) di circa 8 minuti, il **metodo Alternative Life** (nove radici filosofiche più strumenti moderni) e un report scritto dall'AI, l'**otherlives ID**.
 
 - **Panoramica gratuita**: archetipo, scopo in una frase, ikigai, personalità, interessi, la radice chiave e i titoli dei tre percorsi.
 - **Report completo a pagamento** (Stripe): le nove radici, i percorsi spiegati, le tre vite, i segnali a 1, 3 e 5 anni, il potenziale e il piano di 90 giorni.
@@ -18,7 +18,7 @@ Sito di orientamento personale: un questionario bilingue (IT/EN) di circa 8 minu
 ## Come funziona
 
 1. Il questionario raccoglie risposte e consensi (art. 9 GDPR). Il server salva i **contatti** in una tabella separata dalle **risposte**.
-2. All'AI arrivano solo il nome di battesimo e le risposte: mai cognome, email o indirizzo.
+2. All'AI arrivano solo il nome di battesimo e le risposte: mai cognome o email.
 3. L'AI scrive tre domande di approfondimento, poi la panoramica gratuita.
 4. La persona riceve un **link personale** `/r/<token>`: nel database c'è solo l'hash del token.
 5. Per il report completo: conferma della rinuncia al recesso, Stripe Checkout, webhook `checkout.session.completed` → sessione pagata → generazione del report completo.
@@ -39,14 +39,14 @@ Sito di orientamento personale: un questionario bilingue (IT/EN) di circa 8 minu
 Crea una API key su [console.anthropic.com](https://console.anthropic.com) e imposta un limite di spesa mensile.
 
 ### 3. Stripe
-1. Crea il prodotto "otherlives ID completo" con un prezzo una tantum (es. 19 € IVA inclusa) e copia il `price_...`.
+1. Crea il prodotto "Alternative Life ID completo" con un prezzo una tantum (es. 19 € IVA inclusa) e copia il `price_...`.
 2. Developers → Webhooks → endpoint `https://<dominio>/api/stripe/webhook` con gli eventi `checkout.session.completed` e `checkout.session.async_payment_succeeded`. Copia il signing secret `whsec_...`.
 3. Per l'IVA: attiva Stripe Tax e metti `STRIPE_AUTOMATIC_TAX=true`, oppure valuta Stripe Managed Payments (Stripe fa da merchant of record).
 4. In locale: `stripe listen --forward-to localhost:3000/api/stripe/webhook`.
 
 ### 4. Resend (email)
 1. Crea un account su [resend.com](https://resend.com) e aggiungi il tuo dominio (scegli la regione UE), poi inserisci i record DNS che ti indica (SPF, DKIM).
-2. Crea una API key con permesso di solo invio e imposta `RESEND_API_KEY`, `EMAIL_FROM` (es. `otherlives <report@tuodominio.it>`) e `TOKEN_ENC_KEY`.
+2. Crea una API key con permesso di solo invio e imposta `RESEND_API_KEY`, `EMAIL_FROM` (es. `Alternative Life <report@tuodominio.it>`) e `TOKEN_ENC_KEY`.
 3. Senza queste variabili il sito funziona lo stesso, ma non invia email.
 
 ### 5. Variabili d'ambiente

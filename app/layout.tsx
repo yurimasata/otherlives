@@ -5,12 +5,13 @@ import { getLang } from "@/lib/lang";
 import { ui } from "@/lib/ui";
 import { LangToggle } from "@/components/LangToggle";
 import { SideMenu } from "@/components/SideMenu";
+import { HeaderBar } from "@/components/HeaderBar";
 
 export const metadata: Metadata = {
-  title: "otherlives",
-  description: "Orientamento personale: il metodo otherlives intreccia le filosofie più antiche per mettere in relazione chi sei con i tuoi scopi.",
+  title: "Alternative Life",
+  description: "La vita che vivi l'hai scelta tu, o l'hanno scelta per te? Un metodo di analisi che mette a confronto le saggezze più antiche e le neuroscienze con le tue predisposizioni.",
 };
-export const viewport: Viewport = { themeColor: "#ffb3c1", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#8e5670", colorScheme: "dark" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const lang = await getLang();
@@ -18,9 +19,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const links = [
     { href: "/#sessione", label: ui(lang, "navQ") },
     { href: "/metodo", label: ui(lang, "navM") },
-    { href: "/founder", label: ui(lang, "navF") },
-    { href: "/privacy", label: "Privacy" },
-    { href: "/termini", label: ui(lang, "terms") },
+    { href: "/about", label: ui(lang, "navF") },
   ];
   return (
     <html lang={lang}>
@@ -33,17 +32,17 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body>
         <header>
           <div className="wrap">
-            <Link className="logo" href="/">otherlives</Link>
+            <Link className="logo" href="/">Alternative Life</Link>
             <nav>
               <Link href="/#sessione">{ui(lang, "navQ")}</Link>
               <Link href="/metodo">{ui(lang, "navM")}</Link>
-              <Link href="/privacy">Privacy</Link>
-              <Link href="/founder">{ui(lang, "navF")}</Link>
+              <Link href="/about">{ui(lang, "navF")}</Link>
             </nav>
             <LangToggle lang={lang} />
             <SideMenu links={links} labels={{ open: en ? "Open menu" : "Apri il menu", close: en ? "Close menu" : "Chiudi il menu", title: en ? "Menu" : "Menu" }} />
           </div>
         </header>
+        <HeaderBar />
         {children}
         <footer>
           <div className="wrap row" style={{ justifyContent: "space-between" }}>

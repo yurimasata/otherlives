@@ -15,7 +15,7 @@ export const ROOTS: ReadonlyArray<{
   { it: ["Aretè ed eudaimonia", "Aristotele, IV secolo a.C.", "La felicità piena nasce dall'esprimere la propria eccellenza.", "I tuoi punti di forza"], en: ["Arete and eudaimonia", "Aristotle, 4th century BC", "Full happiness comes from expressing your own excellence.", "Your strengths"] },
   { it: ["Wu wei", "Taoismo, Tao Te Ching", "Agire senza forzare, seguendo la propria natura: quando il fare scorre da sé.", "Quando perdi il senso del tempo"], en: ["Wu wei", "Taoism, Tao Te Ching", "Acting without forcing, following your own nature: when doing flows by itself.", "When you lose track of time"] },
   { it: ["Svadharma", "India, Bhagavad Gita", "Meglio seguire il proprio cammino, anche imperfetto, che quello di un altro.", "Cosa vorresti fare davvero"], en: ["Svadharma", "India, Bhagavad Gita", "Better to follow your own path, even imperfectly, than someone else's.", "What you really want to do"] },
-  { it: ["Ubuntu", "Africa australe", "Io sono perché noi siamo: lo scopo si compie nella relazione con gli altri.", "A chi vuoi servire"], en: ["Ubuntu", "Southern Africa", "I am because we are: purpose is fulfilled in relation to others.", "Who you want to serve"] },
+  { it: ["Ubuntu", "Africa australe", "Io sono perché noi siamo: lo scopo si compie nella relazione con gli altri.", "Essere utile"], en: ["Ubuntu", "Southern Africa", "I am because we are: purpose is fulfilled in relation to others.", "Who you want to serve"] },
   { it: ["Retto sostentamento", "Buddhismo, Ottuplice sentiero", "Guadagnarsi da vivere senza nuocere, in un lavoro coerente con i propri valori.", "Cause e valori"], en: ["Right livelihood", "Buddhism, the Noble Eightfold Path", "Earning a living without causing harm, in work consistent with your values.", "Causes and values"] },
   { it: ["Dicotomia del controllo", "Stoicismo, Epitteto e Marco Aurelio", "Distinguere ciò che dipende da noi da ciò che non dipende, e agire solo sul primo.", "Cosa ti frena e quanto dipende da te"], en: ["Dichotomy of control", "Stoicism, Epictetus and Marcus Aurelius", "Telling apart what depends on us from what doesn't, and acting only on the first.", "What holds you back and how much depends on you"] },
   { it: ["Misura epicurea", "Epicuro, III secolo a.C.", "Una vita buona chiede poco: amicizia, tempo, serenità. Sapere cosa basta libera.", "Cosa ti basta davvero"], en: ["Epicurean measure", "Epicurus, 3rd century BC", "A good life asks for little: friendship, time, serenity. Knowing what is enough sets you free.", "What is truly enough for you"] },
@@ -37,6 +37,13 @@ export const OPTIONS = {
   problema: [["Bambini e ragazzi", "Children and teenagers"], ["Studenti", "Students"], ["Giovani adulti", "Young adults"], ["Famiglie", "Families"], ["Anziani", "Older people"], ["Persone in difficoltà", "People going through hard times"], ["Imprese e professionisti", "Businesses and professionals"], ["La mia comunità", "My community"], ["Ambiente e animali", "The environment and animals"], ["Chi vuole cambiare vita", "People who want to change their life"]],
   ostacoli: [["Paura di sbagliare", "Fear of getting it wrong"], ["Soldi", "Money"], ["Tempo", "Time"], ["Non so da dove partire", "Not knowing where to start"], ["Mi mancano competenze", "Missing skills"], ["Impegni familiari", "Family commitments"], ["Il giudizio degli altri", "Other people's judgement"], ["L'età", "My age"], ["Il luogo in cui vivo", "Where I live"], ["Poca motivazione", "Low motivation"], ["Niente in particolare", "Nothing in particular"]],
   vita: [["Stesso lavoro, più responsabilità", "Same job, more responsibility"], ["Stessa strada, con meno stress", "Same path, with less stress"], ["Dipendente in un altro settore", "Employed in a different field"], ["Libera professione", "Freelancing"], ["Un'impresa mia", "My own business"], ["Insegnamento e formazione", "Teaching and training"], ["Un lavoro creativo o artistico", "Creative or artistic work"], ["Al servizio di una causa", "Serving a cause"], ["Tornare a studiare", "Going back to study"], ["Vivere all'estero o in movimento", "Living abroad or on the move"], ["Una vita più lenta, nella natura", "A slower life, close to nature"], ["Ricerca e scienza", "Research and science"], ["Un progetto condiviso con altri", "A project shared with others"], ["Non lo so ancora", "I don't know yet"]],
+  cronotipo: [["Mattina presto", "Early morning"], ["Tarda mattinata", "Late morning"], ["Primo pomeriggio", "Early afternoon"], ["Sera", "Evening"], ["Notte fonda", "Late at night"]],
+  spinta: [["Raggiungere qualcosa di nuovo", "Reaching for something new"], ["Proteggere ciò che ho costruito", "Protecting what I have built"], ["Entrambe, in equilibrio", "Both, in balance"]],
+  esplora: [["Esplorare strade nuove, anche incerte", "Exploring new paths, even uncertain ones"], ["Un po' di novità su basi solide", "Some novelty on solid ground"], ["Approfondire ciò che conosco già", "Going deeper into what I already know"]],
+  pressione: [["Mi accende: rendo al massimo", "It fires me up: I perform at my best"], ["Un po' aiuta, troppa mi blocca", "A little helps, too much freezes me"], ["Mi blocca: rendo meglio con calma", "It freezes me: I do better when calm"]],
+  attenzione: [["Concentrazione lunga su una cosa sola", "Long focus on a single thing"], ["Sprint brevi e intensi", "Short, intense sprints"], ["Tante cose insieme, passando dall'una all'altra", "Many things at once, switching between them"]],
+  energia: [["Decidere io come fare le cose", "Deciding how I do things"], ["Diventare sempre più bravo", "Getting better and better"], ["Sentirmi parte di un gruppo", "Feeling part of a group"], ["Vedere l'impatto concreto di ciò che faccio", "Seeing the real impact of what I do"]],
+  crescita: [["Sì, con l'allenamento si cambia molto", "Yes, with practice you can change a lot"], ["In parte", "Partly"], ["Poco: siamo fatti così", "Not much: we are who we are"]],
 } as const satisfies Record<string, ReadonlyArray<Pair>>;
 
 export type OptionKey = keyof typeof OPTIONS;
@@ -82,7 +89,7 @@ export interface Field {
   items?: ReadonlyArray<readonly [string, Pair]>;
   /** Lista di opzioni da usare, se diversa dall'id del campo. */
   opts?: OptionKey;
-  /** Dato di contatto: salvato a parte e mai inviato all'AI (tranne il nome). */
+  /** Dato di contatto: salvato a parte e mai inviato al modello (tranne il nome). */
   contact?: boolean;
 }
 export interface Step { name: Pair; title: Pair; intro: Pair; fields: Field[] }
@@ -92,14 +99,13 @@ const upTo = (n: number): Pair => [`Fino a ${n}.`, `Up to ${n}.`];
 export const STEPS: Step[] = [
   {
     name: ["Chi sei", "Who you are"], title: ["Iniziamo da te", "Let's start with you"],
-    intro: ["Questi dati servono a intestare il report e a ricontattarti se lo desideri. All'intelligenza artificiale arriva solo il nome di battesimo.", "We use these details to put your name on the report and to contact you if you wish. Only your first name reaches the AI."],
+    intro: ["Questi dati servono a intestare il report e a ricontattarti se lo desideri. Nell'analisi useremo solo il tuo nome di battesimo.", "We use these details to put your name on the report and to contact you if you wish. Only your first name is used in the analysis."],
     fields: [
       { id: "nome", label: ["Nome", "First name"], type: "text", required: true, autoComplete: "given-name", contact: true },
       { id: "cognome", label: ["Cognome", "Surname"], type: "text", required: true, autoComplete: "family-name", contact: true },
       { id: "email", label: ["Email", "Email"], type: "email", required: true, autoComplete: "email", contact: true },
       { id: "eta", label: ["Età", "Age"], type: "number", required: true, contact: true },
       { id: "citta", label: ["Città", "City"], type: "text", required: true, autoComplete: "address-level2", contact: true },
-      { id: "indirizzo", label: ["Indirizzo", "Address"], type: "text", autoComplete: "street-address", hint: ["Facoltativo", "Optional"], contact: true },
     ],
   },
   {
@@ -121,6 +127,19 @@ export const STEPS: Step[] = [
     ],
   },
   {
+    name: ["La tua mente", "Your mind"], title: ["Come funziona la tua mente", "How your mind works"],
+    intro: ["Domande ispirate alle ricerche delle neuroscienze su energia, motivazione e attenzione. Scegli la risposta più vicina a te.", "Questions inspired by neuroscience research on energy, motivation and attention. Pick the answer closest to you."],
+    fields: [
+      { id: "cronotipo", label: ["In quali ore sei più lucido?", "When is your mind at its sharpest?"], type: "select", required: true },
+      { id: "spinta", label: ["Cosa ti muove di più?", "What drives you most?"], type: "select", required: true },
+      { id: "esplora", label: ["Davanti a una scelta preferisci…", "When facing a choice you prefer…"], type: "select", required: true },
+      { id: "pressione", label: ["Sotto pressione…", "Under pressure…"], type: "select", required: true },
+      { id: "attenzione", label: ["Lavori meglio con…", "You work best with…"], type: "select", required: true },
+      { id: "energia", label: ["Cosa ti dà più energia nel lavoro?", "What gives you the most energy at work?"], type: "chips", required: true, hint: upTo(2), max: 2 },
+      { id: "crescita", label: ["Pensi che le tue capacità possano crescere con l'allenamento?", "Do you think your abilities can grow with practice?"], type: "select", required: true },
+    ],
+  },
+  {
     name: ["Cosa ti accende", "What lights you up"], title: ["Cosa ti accende", "What lights you up"],
     intro: ["Le attività in cui il tempo scorre da sé.", "The activities where time flows by itself."],
     fields: [
@@ -129,7 +148,7 @@ export const STEPS: Step[] = [
     ],
   },
   {
-    name: ["A chi vuoi servire", "Who you want to serve"], title: ["Il tuo contributo", "Your contribution"],
+    name: ["Essere utile", "Being of use"], title: ["Il tuo contributo", "Your contribution"],
     intro: ["Lo scopo si compie nella relazione con gli altri.", "Purpose is fulfilled in relation to others."],
     fields: [
       { id: "cause", label: ["Cause che ti stanno a cuore", "Causes you care about"], type: "chips", hint: upTo(3), max: 3 },

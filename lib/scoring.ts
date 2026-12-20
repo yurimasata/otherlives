@@ -12,7 +12,7 @@ export interface Scores {
 const clamp = (x: number) => Math.max(5, Math.min(100, Math.round(x)));
 const pct = (v: number) => Math.round(((v - 1) / 4) * 100);
 
-/** Punteggi indicativi calcolati senza AI (l'AI può correggere quelli ikigai). */
+/** Punteggi indicativi calcolati dalle risposte (il modello può correggere quelli ikigai). */
 export function computeScores(a: Answers): Scores {
   const att = a.att;
   const formaBonus = [15, 12, 10, 12, 5][a.forma] ?? 5;
@@ -32,7 +32,7 @@ export function computeScores(a: Answers): Scores {
 }
 
 /**
- * Prepara i dati da inviare all'AI: solo il nome di battesimo, mai cognome, email o indirizzo.
+ * Prepara i dati da inviare al modello: solo il nome di battesimo, mai cognome o email.
  * Le opzioni vengono tradotte in testo nella lingua della sessione.
  */
 export function aiPayload(lang: Lang, nome: string, a: Answers, scores: Scores, followups?: { q: string; a: string }[]) {
@@ -56,8 +56,11 @@ export function aiPayload(lang: Lang, nome: string, a: Answers, scores: Scores, 
 export const rootsFor = (lang: Lang) => ROOTS.map((r) => (lang === "en" ? r.en : r.it));
 
 export const methodText = (lang: Lang) =>
-  `Il metodo otherlives intreccia nove radici filosofiche: ${rootsFor(lang).map((r) => `${r[0]} (${r[2]})`).join("; ")}. ` +
-  "Accanto, strumenti moderni: interessi RIASEC, Big Five, àncore di carriera di Schein, Odyssey Plan.";
+  `Il metodo Alternative Life intreccia nove radici filosofiche: ${rootsFor(lang).map((r) => `${r[0]} (${r[2]})`).join("; ")}. ` +
+  "Accanto, strumenti moderni: interessi RIASEC, Big Five, àncore di carriera di Schein, Odyssey Plan. " +
+  "E una lente neuroscientifica: cronotipo e ritmi circadiani, sistemi di approccio ed evitamento (Gray; Carver e White), " +
+  "equilibrio tra esplorare e consolidare (sistema dopaminergico), attivazione ottimale (Yerkes-Dodson), stile di attenzione, " +
+  "motivazione intrinseca (teoria dell'autodeterminazione di Deci e Ryan), neuroplasticità e mentalità di crescita (Dweck).";
 
 export const langName = (lang: Lang) => tr(lang, ["italiano", "English (British spelling, warm and natural)"]);
 

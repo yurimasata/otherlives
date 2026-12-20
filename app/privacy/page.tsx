@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getLang } from "@/lib/lang";
 import { PrivacyText } from "@/components/PrivacyText";
 
-export const metadata: Metadata = { title: "Privacy · otherlives" };
+export const metadata: Metadata = { title: "Privacy · Alternative Life" };
 
 export default async function Privacy() {
   const lang = await getLang();

@@ -48,7 +48,6 @@ export async function POST(req: Request) {
     email: contact.email,
     eta: contact.eta,
     citta: contact.citta,
-    indirizzo: contact.indirizzo || null,
     marketing: consents.c_mkt,
   });
   if (cErr) {

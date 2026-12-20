@@ -78,7 +78,7 @@ export function Questionnaire({ lang }: { lang: Lang }) {
     return {
       lang,
       website: s("website"),
-      contact: { nome: s("nome"), cognome: s("cognome"), email: s("email"), eta: Number(a.eta), citta: s("citta"), indirizzo: s("indirizzo") },
+      contact: { nome: s("nome"), cognome: s("cognome"), email: s("email"), eta: Number(a.eta), citta: s("citta") },
       answers: {
         situazione: num("situazione"), studio: num("studio"), ruolo: num("ruolo"), vorrei: arr("vorrei"),
         bq0: num("bq0"), bq1: num("bq1"), bq2: num("bq2"), bq3: num("bq3"), bq4: num("bq4"),
@@ -142,9 +142,9 @@ export function Questionnaire({ lang }: { lang: Lang }) {
   const idx = phase === "followups" ? total - 1 : step;
   const title = phase === "followups" ? t(["Tre domande solo per te", "Three questions just for you"]) : isConsent ? t(["Privacy e consenso", "Privacy and consent"]) : t(current!.title);
   const intro = phase === "followups"
-    ? t(["L'AI ha letto le tue risposte e vuole capire meglio alcuni punti. Scegli la risposta più vicina a te.", "The AI has read your answers and wants to understand a few points better. Pick the answer closest to you."])
+    ? t(["Abbiamo letto le tue risposte e vogliamo capire meglio alcuni punti. Scegli la risposta più vicina a te.", "We have read your answers and want to understand a few points better. Pick the answer closest to you."])
     : isConsent
-      ? t(["Leggi l'informativa e scegli cosa autorizzare. Serve prima che l'AI legga le tue risposte.", "Read the privacy notice and choose what to authorise. This comes before the AI reads your answers."])
+      ? t(["Leggi l'informativa e scegli cosa autorizzare. Serve prima di analizzare le tue risposte.", "Read the privacy notice and choose what to authorise. This comes before your answers are analysed."])
       : t(current!.intro);
   const lastStep = phase === "followups";
 
@@ -245,7 +245,7 @@ function FieldView({ f, lang, a, set, setErr }: { f: Field; lang: Lang; a: State
   if (f.type === "range")
     return row(
       <span className="row" style={{ flexWrap: "nowrap" }}>
-        <input type="range" min={0} max={10} aria-label={label} value={String(v)} onChange={(e) => set(f.id, e.target.value)} style={{ padding: 0, accentColor: "#ffb3c1" }} />
+        <input type="range" min={0} max={10} aria-label={label} value={String(v)} onChange={(e) => set(f.id, e.target.value)} style={{ padding: 0, accentColor: "#8e5670" }} />
         <b className="pk" style={{ fontSize: 22, width: "1.6em" }}>{String(v)}</b>
       </span>,
     );

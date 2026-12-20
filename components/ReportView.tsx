@@ -69,7 +69,7 @@ export function ReportView({ lang, reportLang, holder, code, createdAt, scores, 
     <div>
       <div className="rgrid">
         <div className="idcard">
-          <div className="row" style={{ justifyContent: "space-between" }}><span className="lab">otherlives ID</span><span className="lab">{date}</span></div>
+          <div className="row" style={{ justifyContent: "space-between" }}><span className="lab">Alternative Life ID</span><span className="lab">{date}</span></div>
           <div className="code">{code}</div>
           <div><div className="lab">{t(["Intestato a", "Issued to"])}</div><div className="arch">{holder}</div></div>
           <div><div className="lab">{t(["Archetipo", "Archetype"])}</div><div className="arch">{r.archetipo.nome}</div></div>
@@ -96,7 +96,7 @@ export function ReportView({ lang, reportLang, holder, code, createdAt, scores, 
       </div>
 
       {reportLang !== lang && (
-        <p className="note" style={{ marginTop: 12 }}>{t(["I testi scritti dall'AI restano nella lingua in cui è stato generato il report.", "Texts written by the AI stay in the language the report was generated in."])}</p>
+        <p className="note" style={{ marginTop: 12 }}>{t(["I testi del report restano nella lingua in cui è stato generato.", "Report texts stay in the language the report was generated in."])}</p>
       )}
 
       {!full && light && (
@@ -169,6 +169,24 @@ export function ReportView({ lang, reportLang, holder, code, createdAt, scores, 
         </div>
       </Section>
 
+      {full?.mente && (
+        <Section lab={t(["La tua mente", "Your mind"])} title={t(["La lente delle neuroscienze", "The neuroscience lens"])}>
+          <div className="two">
+            <p style={{ color: "var(--txt)", margin: 0 }}>{full.mente.lettura}</p>
+            <div>
+              {full.mente.leva && (
+                <>
+                  <p className="lab">{t(["La tua leva", "Your lever"])}</p>
+                  <p className="statement" style={{ color: "var(--sky)" }}>{full.mente.leva}</p>
+                </>
+              )}
+              <h3>{t(["Le tue condizioni ideali", "Your ideal conditions"])}</h3>
+              <List items={full.mente.condizioni} />
+            </div>
+          </div>
+        </Section>
+      )}
+
       {anchors.length > 0 && (
         <Section lab={t(["Ciò a cui non rinunci", "What you won't give up"])}>
           <p className="statement" style={{ color: "var(--mint)" }}>{anchors.join(" · ")}</p>
@@ -210,7 +228,7 @@ export function ReportView({ lang, reportLang, holder, code, createdAt, scores, 
       )}
 
       <p className="note" style={{ marginTop: 32 }}>
-        {t(["Report generato con l'aiuto dell'intelligenza artificiale a partire dalle tue risposte, secondo il metodo otherlives. È uno strumento di riflessione e orientamento, non una diagnosi psicologica né una garanzia di risultato.", "Report generated with the help of artificial intelligence from your answers, following the otherlives method. It is a tool for reflection and guidance, not a psychological diagnosis or a guarantee of results."])}
+        {t(["Report generato a partire dalle tue risposte, secondo il metodo Alternative Life. È uno strumento di riflessione e orientamento, non una diagnosi psicologica né una garanzia di risultato.", "Report generated from your answers, following the Alternative Life method. It is a tool for reflection and guidance, not a psychological diagnosis or a guarantee of results."])}
       </p>
     </div>
   );
