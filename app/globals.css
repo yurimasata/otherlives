@@ -229,4 +229,4 @@ nav a:hover,nav a:focus-visible{background:var(--onp);color:var(--pink)}
 td .pct,.time b,.count b{color:var(--clay)}
 
 /* --- mobile: ALTERNATIVE / LIFE su due righe --- */
-@media(max-width:700px){.intro{padding-top:14px}.giant{white-space:normal;font-size:calc((100vw - 32px) / 6.5);line-height:.84}.giant span{display:block}}
+@media(max-width:700px){.intro{padding-top:14px}.giant{white-space:normal;font-size:calc((100vw - 40px) / 7.6);line-height:.86;max-width:100%}.giant span{display:block}}
