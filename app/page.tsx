@@ -9,7 +9,7 @@ export default async function Home() {
   return (
     <main>
       <section className="intro" id="intro" aria-label="Alternative Life">
-        <div className="wrap"><h1 className="giant">Alternative Life</h1></div>
+        <div className="wrap"><h1 className="giant"><span>Alternative</span> <span>Life</span></h1></div>
       </section>
       <div className="hero" id="inizio" style={{ paddingBlock: "28px 24px" }}>
         <div className="wrap">

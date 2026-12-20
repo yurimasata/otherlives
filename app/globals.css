@@ -227,3 +227,6 @@ button.ghost:hover:not(:disabled){background:#ffffff14}
 nav a:hover,nav a:focus-visible{background:var(--onp);color:var(--pink)}
 .unlock .price{color:var(--clay)}
 td .pct,.time b,.count b{color:var(--clay)}
+
+/* --- mobile: ALTERNATIVE / LIFE su due righe --- */
+@media(max-width:700px){.intro{padding-top:14px}.giant{white-space:normal;font-size:calc((100vw - 32px) / 6.5);line-height:.84}.giant span{display:block}}
