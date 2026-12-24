@@ -231,3 +231,7 @@ td .pct,.time b,.count b{color:var(--clay)}
 /* --- titolo gigante: Purposy a tutta larghezza --- */
 .giant{font-size:min(calc((100vw - 40px) / 4.6),260px);padding-bottom:22px}
 @media(max-width:700px){.intro{padding-top:12px}.giant{font-size:calc((100vw - 32px) / 5.4)}}
+
+/* --- campi a pillola come il selettore lingue --- */
+input:not([type=range]):not([type=checkbox]):not([type=radio]),select{border-radius:999px;padding-inline:18px}
+textarea{border-radius:22px;padding-inline:18px}
