@@ -26,6 +26,6 @@ export async function GET() {
   });
   const csv = "\uFEFF" + [head, ...rows].map((r) => r.map(cell).join(";")).join("\r\n");
   return new NextResponse(csv, {
-    headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": `attachment; filename="alternative-life-${new Date().toISOString().slice(0, 10)}.csv"`, "cache-control": "no-store" },
+    headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": `attachment; filename="purposy-${new Date().toISOString().slice(0, 10)}.csv"`, "cache-control": "no-store" },
   });
 }

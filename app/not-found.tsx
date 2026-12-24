@@ -5,7 +5,7 @@ export default function NotFound() {
     <main><section><div className="wrap">
       <p className="mega" aria-hidden="true" style={{ fontSize: "clamp(54px,10vw,128px)" }}>404</p>
       <p className="lead">Pagina non trovata · Page not found</p>
-      <Link className="btn" href="/">Alternative Life</Link>
+      <Link className="btn" href="/">Purposy</Link>
     </div></section></main>
   );
 }

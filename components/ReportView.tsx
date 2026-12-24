@@ -69,7 +69,7 @@ export function ReportView({ lang, reportLang, holder, code, createdAt, scores, 
     <div>
       <div className="rgrid">
         <div className="idcard">
-          <div className="row" style={{ justifyContent: "space-between" }}><span className="lab">Alternative Life ID</span><span className="lab">{date}</span></div>
+          <div className="row" style={{ justifyContent: "space-between" }}><span className="lab">Purposy ID</span><span className="lab">{date}</span></div>
           <div className="code">{code}</div>
           <div><div className="lab">{t(["Intestato a", "Issued to"])}</div><div className="arch">{holder}</div></div>
           <div><div className="lab">{t(["Archetipo", "Archetype"])}</div><div className="arch">{r.archetipo.nome}</div></div>
@@ -228,7 +228,7 @@ export function ReportView({ lang, reportLang, holder, code, createdAt, scores, 
       )}
 
       <p className="note" style={{ marginTop: 32 }}>
-        {t(["Report generato a partire dalle tue risposte, secondo il metodo Alternative Life. È uno strumento di riflessione e orientamento, non una diagnosi psicologica né una garanzia di risultato.", "Report generated from your answers, following the Alternative Life method. It is a tool for reflection and guidance, not a psychological diagnosis or a guarantee of results."])}
+        {t(["Report generato a partire dalle tue risposte, secondo il metodo Purposy. È uno strumento di riflessione e orientamento, non una diagnosi psicologica né una garanzia di risultato.", "Report generated from your answers, following the Purposy method. It is a tool for reflection and guidance, not a psychological diagnosis or a guarantee of results."])}
       </p>
     </div>
   );

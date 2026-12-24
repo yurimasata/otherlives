@@ -28,7 +28,7 @@ export function SideMenu({ links, labels }: { links: { href: string; label: stri
       <div className={`drawer-bg${open ? " on" : ""}`} onClick={() => setOpen(false)} aria-hidden="true" />
       <div id="side-menu" className={`drawer${open ? " on" : ""}`} role="dialog" aria-modal="true" aria-label={labels.title}>
         <div className="top">
-          <span className="logo">Alternative Life</span>
+          <span className="logo">Purposy</span>
           <button type="button" className="x" aria-label={labels.close} onClick={() => { setOpen(false); btn.current?.focus(); }}>×</button>
         </div>
         <nav>

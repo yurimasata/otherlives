@@ -53,7 +53,7 @@ async function askJson<T>(
   return parsed.data;
 }
 
-const preamble = (lang: Lang) => `Sei il motore di analisi di Alternative Life, un servizio di orientamento personale. ${methodText(lang)}`;
+const preamble = (lang: Lang) => `Sei il motore di analisi di Purposy, un servizio di orientamento personale. ${methodText(lang)}`;
 
 export async function generateFollowups(lang: Lang, payload: unknown): Promise<Followup[]> {
   const prompt = `${preamble(lang)}
@@ -70,7 +70,7 @@ Risposte (JSON): ${JSON.stringify(payload)}`;
 
 export async function generateLightReport(lang: Lang, payload: unknown, ikigaiHint: unknown): Promise<LightReport> {
   const prompt = `${preamble(lang)}
-Scrivi la versione gratuita (panoramica) del report Alternative Life: breve, concreta, calda ma onesta, rivolta alla persona con il "tu". Nessun linguaggio clinico, nessuna diagnosi. Dai peso alle risposte di approfondimento.
+Scrivi la versione gratuita (panoramica) del report Purposy: breve, concreta, calda ma onesta, rivolta alla persona con il "tu". Nessun linguaggio clinico, nessuna diagnosi. Dai peso alle risposte di approfondimento.
 - archetipo: nome di 2-4 parole evocative e descrizione di 2 frasi.
 - frase_guida: una frase in prima persona che sintetizza lo scopo della persona.
 - sintesi: 3 frasi.

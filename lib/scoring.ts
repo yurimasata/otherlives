@@ -56,7 +56,7 @@ export function aiPayload(lang: Lang, nome: string, a: Answers, scores: Scores, 
 export const rootsFor = (lang: Lang) => ROOTS.map((r) => (lang === "en" ? r.en : r.it));
 
 export const methodText = (lang: Lang) =>
-  `Il metodo Alternative Life intreccia nove radici filosofiche: ${rootsFor(lang).map((r) => `${r[0]} (${r[2]})`).join("; ")}. ` +
+  `Il metodo Purposy intreccia nove radici filosofiche: ${rootsFor(lang).map((r) => `${r[0]} (${r[2]})`).join("; ")}. ` +
   "Accanto, strumenti moderni: interessi RIASEC, Big Five, àncore di carriera di Schein, Odyssey Plan. " +
   "E una lente neuroscientifica: cronotipo e ritmi circadiani, sistemi di approccio ed evitamento (Gray; Carver e White), " +
   "equilibrio tra esplorare e consolidare (sistema dopaminergico), attivazione ottimale (Yerkes-Dodson), stile di attenzione, " +
@@ -71,5 +71,5 @@ export function makeCode(bytes: Uint8Array) {
     s += ALPHABET[b % ALPHABET.length];
     if (i === 3) s += "-";
   });
-  return `OL-${s}`;
+  return `PY-${s}`;
 }

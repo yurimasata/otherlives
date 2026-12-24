@@ -228,5 +228,6 @@ nav a:hover,nav a:focus-visible{background:var(--onp);color:var(--pink)}
 .unlock .price{color:var(--clay)}
 td .pct,.time b,.count b{color:var(--clay)}
 
-/* --- mobile: ALTERNATIVE / LIFE su due righe --- */
-@media(max-width:700px){.intro{padding-top:14px}.giant{white-space:normal;font-size:calc((100vw - 40px) / 7.6);line-height:.86;max-width:100%}.giant span{display:block}}
+/* --- titolo gigante: Purposy a tutta larghezza --- */
+.giant{font-size:min(calc((100vw - 40px) / 4.6),260px)}
+@media(max-width:700px){.intro{padding-top:10px}}

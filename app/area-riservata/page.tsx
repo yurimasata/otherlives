@@ -7,7 +7,7 @@ import { tr, type Pair } from "@/lib/questionnaire";
 import { LogoutButton } from "@/components/LogoutButton";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Area riservata · Alternative Life", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Area riservata · Purposy", robots: { index: false, follow: false } };
 
 export default async function Admin({ searchParams }: { searchParams: Promise<{ errore?: string }> }) {
   const lang = await getLang();
@@ -34,7 +34,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
     .limit(200);
   const paid = (rows ?? []).filter((r) => r.paid);
   const revenue = paid.reduce((s, r) => s + (Number(r.amount_total) || 0), 0) / 100;
-  const cols: Pair[] = [["Data", "Date"], ["Persona", "Person"], ["Città", "City"], ["Alternative Life ID", "Alternative Life ID"], ["Codice", "Code"], ["Archetipo", "Archetype"], ["Report", "Report"], ["Consensi", "Consents"]];
+  const cols: Pair[] = [["Data", "Date"], ["Persona", "Person"], ["Città", "City"], ["Purposy ID", "Purposy ID"], ["Codice", "Code"], ["Archetipo", "Archetype"], ["Report", "Report"], ["Consensi", "Consents"]];
 
   return (
     <main><section><div className="wrap">
