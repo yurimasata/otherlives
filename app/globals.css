@@ -235,3 +235,6 @@ td .pct,.time b,.count b{color:var(--clay)}
 /* --- campi a pillola come il selettore lingue --- */
 input:not([type=range]):not([type=checkbox]):not([type=radio]),select{border-radius:999px;padding-inline:18px}
 textarea{border-radius:22px;padding-inline:18px}
+
+/* --- logo --- */
+.brand{display:block;line-height:0}.brand .mark{width:44px;height:44px;display:block}header .brand,.drawer .brand{--mark-fill:var(--onp)}

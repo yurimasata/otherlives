@@ -6,6 +6,7 @@ import { ui } from "@/lib/ui";
 import { LangToggle } from "@/components/LangToggle";
 import { SideMenu } from "@/components/SideMenu";
 import { HeaderBar } from "@/components/HeaderBar";
+import { Logo } from "@/components/Logo";
 
 export const metadata: Metadata = {
   title: "Purposy",
@@ -27,12 +28,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet" />
       </head>
       <body>
         <header>
           <div className="wrap">
-            <Link className="logo" href="/">Purposy</Link>
+            <Link className="logo brand" href="/" aria-label="Purposy"><Logo /></Link>
             <nav>
               <Link href="/#sessione">{ui(lang, "navQ")}</Link>
               <Link href="/metodo">{ui(lang, "navM")}</Link>
