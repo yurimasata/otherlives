@@ -9,7 +9,7 @@ import { HeaderBar } from "@/components/HeaderBar";
 
 export const metadata: Metadata = {
   title: "Purposy",
-  description: "La vita che vivi l'hai scelta tu, o l'hanno scelta per te? Un metodo di analisi che mette a confronto le saggezze più antiche e le neuroscienze con le tue predisposizioni.",
+  description: "Stai vivendo il tuo scopo, o quello di qualcun altro? Un metodo di analisi che mette a confronto le saggezze più antiche e le neuroscienze con le tue predisposizioni.",
 };
 export const viewport: Viewport = { themeColor: "#8e5670", colorScheme: "dark" };
 

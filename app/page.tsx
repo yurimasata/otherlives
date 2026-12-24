@@ -14,18 +14,18 @@ export default async function Home() {
       <div className="hero" id="inizio" style={{ paddingBlock: "28px 24px" }}>
         <div className="wrap">
           <p className="payoff">
-            {en ? "Did you choose the life you’re living, or was it chosen for you?" : "La vita che vivi l’hai scelta tu, o l’hanno scelta per te?"}
-            <br /><span className="pk">{en ? "Unlock your alternatives." : "Sblocca le tue alternative."}</span>
+            {en ? "Are you living your purpose, or someone else’s?" : "Stai vivendo il tuo scopo, o quello di qualcun altro?"}
+            <br /><span className="pk">{en ? "Find yours." : "Trova il tuo."}</span>
           </p>
           {en ? (
             <p className="lead" style={{ marginTop: 18 }}>
-              A <Link href="/metodo" className="pk" style={{ fontWeight: 700 }}>method of analysis</Link> that sets the oldest wisdom against your own
-              predispositions, to inspire a life true to who you are. The result is your Purposy ID.
+              A <Link href="/metodo" className="pk" style={{ fontWeight: 700 }}>method of analysis</Link> that sets the oldest wisdom and neuroscience against
+              your own predispositions, to help you recognise your purpose and live it every day. The result is your Purposy ID.
             </p>
           ) : (
             <p className="lead" style={{ marginTop: 18 }}>
               Un <Link href="/metodo" className="pk" style={{ fontWeight: 700 }}>metodo di analisi</Link> che mette a confronto le saggezze più antiche
-              con le tue predisposizioni, per ispirarti una vita coerente con chi sei. Il risultato è il tuo Purposy ID.
+              e le neuroscienze con le tue predisposizioni, per aiutarti a riconoscere il tuo scopo e a viverlo ogni giorno. Il risultato è il tuo Purposy ID.
             </p>
           )}
           <p className="note">{ui(lang, "dur")}</p>

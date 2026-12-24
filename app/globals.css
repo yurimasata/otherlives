@@ -230,4 +230,4 @@ td .pct,.time b,.count b{color:var(--clay)}
 
 /* --- titolo gigante: Purposy a tutta larghezza --- */
 .giant{font-size:min(calc((100vw - 40px) / 4.6),260px)}
-@media(max-width:700px){.intro{padding-top:10px}}
+@media(max-width:700px){.intro{padding-top:12px}.giant{font-size:calc((100vw - 32px) / 5.4)}}
