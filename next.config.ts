@@ -13,6 +13,10 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  // www.thepurpose.id -> thepurpose.id (anche se il redirect non è impostato su Vercel)
+  async redirects() {
+    return [{ source: "/:path*", has: [{ type: "host", value: "www.thepurpose.id" }], destination: "https://thepurpose.id/:path*", permanent: true }];
+  },
 };
 
 export default nextConfig;

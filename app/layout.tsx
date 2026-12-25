@@ -7,9 +7,12 @@ import { LangToggle } from "@/components/LangToggle";
 import { SideMenu } from "@/components/SideMenu";
 import { HeaderBar } from "@/components/HeaderBar";
 import { Logo } from "@/components/Logo";
+import { siteUrl } from "@/lib/env";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl()),
   title: "Purposy",
+  openGraph: { type: "website", siteName: "Purpose ID", url: "/", title: "Purpose ID", description: "Stai vivendo il tuo scopo, o quello di qualcun altro? Trova il tuo." },
   description: "Stai vivendo il tuo scopo, o quello di qualcun altro? Un metodo di analisi che mette a confronto le saggezze più antiche e le neuroscienze con le tue predisposizioni.",
 };
 export const viewport: Viewport = { themeColor: "#f5f2ec", colorScheme: "light" };

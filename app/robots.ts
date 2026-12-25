@@ -1,5 +1,10 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/env";
 
 export default function robots(): MetadataRoute.Robots {
-  return { rules: [{ userAgent: "*", allow: "/", disallow: ["/r/", "/area-riservata", "/api/"] }] };
+  return {
+    rules: [{ userAgent: "*", allow: "/", disallow: ["/r/", "/area-riservata", "/api/"] }],
+    sitemap: `${siteUrl()}/sitemap.xml`,
+    host: siteUrl(),
+  };
 }
