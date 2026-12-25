@@ -77,7 +77,7 @@ export function ReportView({ lang, reportLang, holder, code, createdAt, scores, 
             {full ? (
               <div><div className="lab">{t(["Potenziale", "Potential"])}</div><div style={{ fontWeight: 900, fontSize: 56, lineHeight: 0.9 }}>{full.indicatore_futuro.potenziale}</div></div>
             ) : (
-              <div><div className="lab">{t(["Versione", "Edition"])}</div><div className="arch">{t(["Panoramica", "Overview"])}</div></div>
+              <div><div className="lab">{t(["Versione", "Edition"])}</div><div className="arch">{t(["Parte 1 · Panoramica", "Part 1 · Overview"])}</div></div>
             )}
             {scores.codice && (
               <div style={{ textAlign: "end" }}><div className="lab">{t(["Codice interessi", "Interest code"])}</div><div style={{ fontWeight: 900, fontSize: 34, lineHeight: 1 }}>{scores.codice}</div></div>

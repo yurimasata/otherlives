@@ -389,3 +389,4 @@ body.g .p2-a:hover,body.g .p2-q:hover{background:var(--card)}
 body.g .p2-t,body.g .p2-i{background:var(--bg);color:var(--ink);margin:0}
 body.g .pgrid2{grid-template-columns:5fr 1fr;grid-template-areas:"t i" "q a"}body.g .p2-d{display:none!important}@media(max-width:700px){body.g .pgrid2{grid-template-columns:4fr 1.3fr}}
 body.g .pgrid2{grid-template-columns:max-content max-content minmax(0,1fr)!important;grid-template-areas:"t i d" "q a d"!important}body.g .p2-d{display:block!important}body.g .p2-q{contain:inline-size;font-size:clamp(18px,2.3vw,30px)}body.g .p2-t,body.g .p2-i{padding:.14em .3em .08em}@media(max-width:700px){body.g .p2-q{font-size:4.6vw;padding:14px 12px}body.g .p2-t,body.g .p2-i{font-size:11vw}}
+.unlock-why{font-size:17px;line-height:1.5;max-width:62ch;margin:6px 0 16px}

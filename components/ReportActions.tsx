@@ -83,7 +83,11 @@ export function UnlockOrWait({ lang, token, paid, hasFull, justPaid, priceLabel 
 
   return (
     <div className="unlock no-print">
-      <p className="lab">{t(["Report completo", "Full report"])}</p>
+      <p className="lab">{t(["Parte 2 · Report completo", "Part 2 · Full report"])}</p>
+      <p className="unlock-why">{t([
+        "Il report completo nasce da un metodo che il nostro team di analisi ha costruito in ore di lavoro e di studio, tra le saggezze antiche e le neuroscienze. Il costo ci permette di sostenere il progetto e di continuare a migliorarlo. Speriamo che il tuo Purpose ID possa esserti utile a guidare le tue scelte future e a ispirarti un futuro più coerente con quello che sei.",
+        "The full report comes from a method our analysis team built over hours of work and study, drawing on ancient wisdom and neuroscience. The price lets us support the project and keep improving it. We hope your Purpose ID helps guide your future choices and inspires a future more true to who you are.",
+      ])}</p>
       <div className="row" style={{ alignItems: "baseline", gap: 18 }}>
         <span className="price">{priceLabel}</span>
         <span className="note">{t(["pagamento unico, IVA inclusa", "one-off payment, VAT included"])}</span>
@@ -93,6 +97,7 @@ export function UnlockOrWait({ lang, token, paid, hasFull, justPaid, priceLabel 
         <li>{t(["Come funziona la tua mente, secondo le neuroscienze", "How your mind works, through the lens of neuroscience"])}</li>
         <li>{t(["Tre percorsi spiegati, con compatibilità e primo passo", "Three paths explained, with fit and a first step"])}</li>
         <li>{t(["I tuoi tre futuri commentati e i segnali a 1, 3 e 5 anni", "Your three futures reviewed and signals at 1, 3 and 5 years"])}</li>
+        <li>{t(["La formazione consigliata per completare le tue competenze", "Recommended training to round out your skills"])}</li>
         <li>{t(["Il tuo potenziale e un piano di 90 giorni", "Your potential and a 90-day plan"])}</li>
       </ul>
       <label className="consent" style={{ borderBottom: 0 }}>
