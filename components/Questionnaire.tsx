@@ -158,10 +158,10 @@ export function Questionnaire({ lang }: { lang: Lang }) {
           </aside>
           <div>
             <div className="prog"><b style={{ width: `${((idx + 1) / total) * 100}%` }} /></div>
-            <p className="lab">{t([`Passaggio ${idx + 1} di ${total}`, `Step ${idx + 1} of ${total}`])}</p>
-            <h2>{title}</h2>
-            <p className="note" style={{ fontSize: 16, maxWidth: "42em" }}>{intro}</p>
-            <form noValidate onSubmit={(e) => { e.preventDefault(); next(); }}>
+            <p className="lab" id="stepname">{t([`Passaggio ${idx + 1} di ${total}`, `Step ${idx + 1} of ${total}`])}</p>
+            <h2 id="steptitle">{title}</h2>
+            <p className="note" id="stepintro" style={{ fontSize: 16, maxWidth: "42em" }}>{intro}</p>
+            <form id="stepform" noValidate onSubmit={(e) => { e.preventDefault(); next(); }}>
               {current?.fields.map((f) => <FieldView key={f.id} f={f} lang={lang} a={a} set={set} setErr={setErr} />)}
               {current && step === 0 && (
                 <label className="hp" aria-hidden="true">Website<input tabIndex={-1} autoComplete="off" value={String(a.website ?? "")} onChange={(e) => set("website", e.target.value)} /></label>

@@ -7,7 +7,7 @@ import { ReportView } from "@/components/ReportView";
 import { ReportTools, UnlockOrWait } from "@/components/ReportActions";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Purposy ID", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Purpose ID", robots: { index: false, follow: false } };
 
 export default async function ReportPage({ params, searchParams }: { params: Promise<{ token: string }>; searchParams: Promise<{ pagato?: string }> }) {
   const [{ token }, sp, lang] = await Promise.all([params, searchParams, getLang()]);

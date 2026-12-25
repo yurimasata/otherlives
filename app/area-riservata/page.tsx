@@ -34,7 +34,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
     .limit(200);
   const paid = (rows ?? []).filter((r) => r.paid);
   const revenue = paid.reduce((s, r) => s + (Number(r.amount_total) || 0), 0) / 100;
-  const cols: Pair[] = [["Data", "Date"], ["Persona", "Person"], ["Città", "City"], ["Purposy ID", "Purposy ID"], ["Codice", "Code"], ["Archetipo", "Archetype"], ["Report", "Report"], ["Consensi", "Consents"]];
+  const cols: Pair[] = [["Data", "Date"], ["Persona", "Person"], ["Città", "City"], ["Purpose ID", "Purpose ID"], ["Codice", "Code"], ["Archetipo", "Archetype"], ["Report", "Report"], ["Consensi", "Consents"]];
 
   return (
     <main><section><div className="wrap">

@@ -39,7 +39,7 @@ Sito di orientamento personale: un questionario bilingue (IT/EN) di circa 8 minu
 Crea una API key su [console.anthropic.com](https://console.anthropic.com) e imposta un limite di spesa mensile.
 
 ### 3. Stripe
-1. Crea il prodotto "Purposy ID completo" con un prezzo una tantum (es. 19 € IVA inclusa) e copia il `price_...`.
+1. Crea il prodotto "Purpose ID completo" con un prezzo una tantum (es. 19 € IVA inclusa) e copia il `price_...`.
 2. Developers → Webhooks → endpoint `https://<dominio>/api/stripe/webhook` con gli eventi `checkout.session.completed` e `checkout.session.async_payment_succeeded`. Copia il signing secret `whsec_...`.
 3. Per l'IVA: attiva Stripe Tax e metti `STRIPE_AUTOMATIC_TAX=true`, oppure valuta Stripe Managed Payments (Stripe fa da merchant of record).
 4. In locale: `stripe listen --forward-to localhost:3000/api/stripe/webhook`.
