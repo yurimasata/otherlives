@@ -11,7 +11,7 @@ export default async function Home() {
       <section id="intro" aria-label="Purpose ID">
         <div className="wrap">
           <div className="pgrid">
-            <div className="pg-title"><h1>Purpose<br />ID</h1></div>
+            <div className="pg-title"><h1><span>Purpose</span><span>ID</span></h1></div>
             <div className="pg-d1 dots" aria-hidden="true" />
             <div className="pg-e1" /><div className="pg-e2" /><div className="pg-e3" />
             <div className="pg-e4" />

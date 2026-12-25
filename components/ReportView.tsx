@@ -69,7 +69,7 @@ export function ReportView({ lang, reportLang, holder, code, createdAt, scores, 
     <div>
       <div className="rgrid">
         <div className="idcard">
-          <div className="row" style={{ justifyContent: "space-between" }}><span className="lab">Purpose ID</span><span className="lab">{date}</span></div>
+          <div className="row" style={{ justifyContent: "space-between" }}><span className="pid"><span>Purpose</span><span>ID</span></span><span className="lab">{date}</span></div>
           <div className="code">{code}</div>
           <div><div className="lab">{t(["Intestato a", "Issued to"])}</div><div className="arch">{holder}</div></div>
           <div><div className="lab">{t(["Archetipo", "Archetype"])}</div><div className="arch">{r.archetipo.nome}</div></div>
