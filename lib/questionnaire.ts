@@ -99,7 +99,7 @@ const upTo = (n: number): Pair => [`Fino a ${n}.`, `Up to ${n}.`];
 export const STEPS: Step[] = [
   {
     name: ["Chi sei", "Who you are"], title: ["Iniziamo da te", "Let's start with you"],
-    intro: ["Questi dati servono a intestare il report e a ricontattarti se lo desideri. Nell'analisi useremo solo il tuo nome di battesimo.", "We use these details to put your name on the report and to contact you if you wish. Only your first name is used in the analysis."],
+    intro: ["Qualche informazione su di te per cominciare: nome, età e città.", "A few things about you to get started: your name, age and city."],
     fields: [
       { id: "nome", label: ["Nome", "First name"], type: "text", required: true, autoComplete: "given-name", contact: true },
       { id: "cognome", label: ["Cognome", "Surname"], type: "text", required: true, autoComplete: "family-name", contact: true },
