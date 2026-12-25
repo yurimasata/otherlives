@@ -53,7 +53,11 @@ async function askJson<T>(
   return parsed.data;
 }
 
-const preamble = (lang: Lang) => `Sei il motore di analisi di Purposy, un servizio di orientamento personale. ${methodText(lang)}`;
+const CONTEXT_RULES = `Regole di contesto, sempre valide:
+- Paese: ogni consiglio (percorsi, formazione, primo passo, previsioni, piano) deve essere realistico per il paese in cui vive la persona: mercato del lavoro, accesso a istruzione e formazione, diritti e libertà (anche per donne e minoranze), sicurezza, connessione e possibilità di lavoro da remoto, costo e lingua dei corsi. Se il contesto è difficile (per esempio guerra, crisi economica, forti limiti all'istruzione o alla libertà), proponi strade sicure e praticabili lì, o online, senza dare per scontate opportunità che non ci sono. Non nominare mai la politica in modo giudicante.
+- Studi: se la persona ha studi umanistici, consiglia masterclass, workshop o corsi brevi per colmare le competenze tecniche e digitali utili al suo scopo; se ha studi molto tecnici o scientifici, consiglia percorsi formativi umanistici (scrittura, filosofia, comunicazione, relazioni, arte) che completino il suo profilo; se ha studi misti o nessun ambito, consiglia ciò che manca rispetto ai percorsi proposti.`;
+const preamble = (lang: Lang) => `Sei il motore di analisi di Purposy, un servizio di orientamento personale. ${methodText(lang)}
+${CONTEXT_RULES}`;
 
 export async function generateFollowups(lang: Lang, payload: unknown): Promise<Followup[]> {
   const prompt = `${preamble(lang)}
@@ -97,6 +101,8 @@ Analizza le risposte alla luce di ogni radice e mettile in relazione con gli sco
 - previsione a 1, 3 e 5 anni: un'indicazione plausibile se la persona segue il percorso migliore, non una promessa.
 - piano90: 3 fasi con etichetta del periodo (es. "Settimane 1-4") e azione concreta.
 - mente: leggi le risposte della lente neuroscientifica (cronotipo, spinta, esplora, pressione, attenzione, energia, crescita). lettura: 3 frasi su come funziona la mente della persona, tono non clinico; condizioni: 3 condizioni ideali concrete (orari, ritmo, ambiente); leva: 1 frase sulla leva motivazionale più forte. Usa queste risposte anche per rendere percorsi e piano di 90 giorni compatibili con i ritmi, la motivazione e l'attenzione della persona. Presentale come spunti ispirati alla ricerca, non come misure del cervello né come diagnosi.
+- contesto: 1-2 frasi su come il paese in cui vive la persona apre o limita le sue possibilità, e come ne hai tenuto conto.
+- formazione: esattamente 3 proposte formative che completino gli studi della persona secondo le regole di contesto. Per ciascuna: tipo (masterclass, workshop, corso breve, percorso online...), tema concreto, perché (1-2 frasi). Devono essere accessibili nel suo paese o online.
 - indicatore_futuro: potenziale 0-100 e 2 frasi su quanto la persona è vicina al proprio scopo e cosa la sbloccherebbe.
 LINGUA DI TUTTI I TESTI: ${langName(lang)}. Le chiavi JSON restano come nello schema.
 Punteggi ikigai indicativi: ${JSON.stringify(ikigaiHint)}.

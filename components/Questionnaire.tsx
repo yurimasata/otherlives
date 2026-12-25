@@ -80,7 +80,8 @@ export function Questionnaire({ lang }: { lang: Lang }) {
       website: s("website"),
       contact: { nome: s("nome"), cognome: s("cognome"), email: s("email"), eta: Number(a.eta), citta: s("citta") },
       answers: {
-        situazione: num("situazione"), studio: num("studio"), ruolo: num("ruolo"), vorrei: arr("vorrei"),
+        situazione: num("situazione"), studio: num("studio"), area_studi: num("area_studi"), paese: num("paese"), ruolo: num("ruolo"), vorrei: arr("vorrei"),
+        cronotipo: num("cronotipo"), spinta: num("spinta"), esplora: num("esplora"), pressione: num("pressione"), attenzione: num("attenzione"), energia: arr("energia"), crescita: num("crescita"),
         bq0: num("bq0"), bq1: num("bq1"), bq2: num("bq2"), bq3: num("bq3"), bq4: num("bq4"),
         forze: arr("forze"), att: arr("att"), flow: arr("flow"), cause: arr("cause"), problema: arr("problema"),
         ancore: arr("ancore"), forma: num("forma"), basta: num("basta"), ostacoli: arr("ostacoli"), controllo: num("controllo"),

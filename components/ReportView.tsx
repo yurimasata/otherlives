@@ -128,7 +128,16 @@ export function ReportView({ lang, reportLang, holder, code, createdAt, scores, 
             ))}</tbody>
           </table></div>
         </Section>
-      ) : (
+      ) : null}
+      {full && (full.formazione?.length ?? 0) > 0 && (
+        <Section lab={t(["Completa le tue competenze", "Round out your skills"])} title={t(["Formazione consigliata", "Recommended learning"])}>
+          {full.contesto && <p style={{ color: "var(--txt)", maxWidth: "44em" }}>{full.contesto}</p>}
+          <div className="lives">{full.formazione.map((f, i) => (
+            <div className="life" key={i}><p className="lab">{f.tipo}</p><h3>{f.tema}</h3><p style={{ marginBottom: 0 }}>{f.perche}</p></div>
+          ))}</div>
+        </Section>
+      )}
+      {full ? null : (
         light && (
           <Section lab={t(["Gli incroci", "Crossroads"])} title={t(["Nel report completo", "In the full report"])}>
             <div className="locked">

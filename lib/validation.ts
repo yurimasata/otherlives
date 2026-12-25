@@ -18,6 +18,8 @@ export const contactSchema = z.object({
 export const answersSchema = z.object({
   situazione: idx("situazione"),
   studio: idx("studio"),
+  area_studi: idx("area_studi"),
+  paese: idx("paese"),
   ruolo: idx("ruolo").optional(),
   vorrei: multi("vorrei", 2, 1),
   bq0: likert, bq1: likert, bq2: likert, bq3: likert, bq4: likert,
