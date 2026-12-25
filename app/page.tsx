@@ -10,15 +10,11 @@ export default async function Home() {
     <main>
       <section id="intro" aria-label="Purpose ID">
         <div className="wrap">
-          <div className="pgrid">
-            <div className="pg-title"><h1><span>Purpose</span><span>ID</span></h1></div>
-            <div className="pg-d1 dots" aria-hidden="true" />
-            <div className="pg-e1" /><div className="pg-e2" /><div className="pg-e3" />
-            <div className="pg-e4" />
-            <div className="pg-d2 dots2" aria-hidden="true" />
-            <div className="pg-main">
-              <a href="#sessione"><span className="ar" aria-hidden="true">↓</span><span>{en ? "Are you living your purpose, or someone else’s? Find yours." : "Stai vivendo il tuo scopo, o quello di qualcun altro? Trova il tuo."}</span></a>
-            </div>
+          <div className="pgrid2">
+            <div className="p2-d" aria-hidden="true" />
+            <h1><span className="p2-t">Purpose</span><span className="p2-i">ID</span></h1>
+            <a className="p2-q" href="#sessione">{en ? "Are you living your purpose, or someone else’s? Find yours." : "Stai vivendo il tuo scopo, o quello di qualcun altro? Trova il tuo."}</a>
+            <a className="p2-a" href="#sessione" aria-label={en ? "Start" : "Inizia"}>↓</a>
           </div>
         </div>
       </section>
