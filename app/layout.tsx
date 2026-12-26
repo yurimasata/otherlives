@@ -31,9 +31,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&family=Roboto+Mono:wght@400&family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800;900&family=Roboto+Mono:wght@400&family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet" />
       </head>
-      <body className="g">
+      <body className="g sw">
         <header>
           <div className="wrap">
             <Link className="logo brand" href="/" aria-label="Purposy"><Logo /></Link>

@@ -10,6 +10,7 @@ export default async function Home() {
     <main>
       <section id="intro" aria-label="Purpose ID">
         <div className="wrap">
+          <div className="sw-top"><span className="lab">Purpose ID · thepurpose.id</span><span className="lab">{en ? "01 — Personal guidance" : "01 — Orientamento personale"}</span></div>
           <div className="pgrid2">
             <div className="p2-d" aria-hidden="true" />
             <h1><span className="p2-t">Purpose</span><span className="p2-i">ID</span></h1>
@@ -31,6 +32,14 @@ export default async function Home() {
               e le neuroscienze con le tue predisposizioni, per aiutarti a riconoscere il tuo scopo e a viverlo ogni giorno. Il risultato è il tuo Purpose ID.
             </p>
           )}
+          <div className="sw-pil">
+            {(en
+              ? [["01", "Ancient wisdom", "Nine roots, from ikigai to the Stoics, on what makes a life worth living."], ["02", "Neuroscience", "Rhythms, motivation and attention: how your mind works at its best."], ["03", "Your predispositions", "Your answers, read against both, to find a purpose that fits you."]]
+              : [["01", "Saggezze antiche", "Nove radici, dall'ikigai agli stoici, su cosa rende una vita degna di essere vissuta."], ["02", "Neuroscienze", "Ritmi, motivazione e attenzione: come funziona al meglio la tua mente."], ["03", "Le tue predisposizioni", "Le tue risposte lette alla luce di entrambe, per trovare uno scopo su misura."]]
+            ).map(([n, h, d]) => (
+              <div key={n}><span className="lab">{n}</span><b>{h}</b><p>{d}</p></div>
+            ))}
+          </div>
           <p className="note">{ui(lang, "dur")}</p>
         </div>
       </div>
