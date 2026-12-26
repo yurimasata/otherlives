@@ -390,3 +390,29 @@ body.g .p2-t,body.g .p2-i{background:var(--bg);color:var(--ink);margin:0}
 body.g .pgrid2{grid-template-columns:5fr 1fr;grid-template-areas:"t i" "q a"}body.g .p2-d{display:none!important}@media(max-width:700px){body.g .pgrid2{grid-template-columns:4fr 1.3fr}}
 body.g .pgrid2{grid-template-columns:max-content max-content minmax(0,1fr)!important;grid-template-areas:"t i d" "q a d"!important}body.g .p2-d{display:block!important}body.g .p2-q{contain:inline-size;font-size:clamp(18px,2.3vw,30px)}body.g .p2-t,body.g .p2-i{padding:.14em .3em .08em}@media(max-width:700px){body.g .p2-q{font-size:4.6vw;padding:14px 12px}body.g .p2-t,body.g .p2-i{font-size:11vw}}
 .unlock-why{font-size:17px;line-height:1.5;max-width:62ch;margin:6px 0 16px}
+/* --- usabilità mobile (tema g) --- */
+body.g input,body.g select,body.g textarea{font-size:16px}
+@media(max-width:700px){
+ body.g .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0 1px 1px 0;width:100%}
+ body.g .chip{display:flex;margin:0 -1px -1px 0}
+ body.g .chip span{width:100%;min-height:52px;padding:8px 12px;line-height:1.25;display:flex;align-items:center;font-size:15px}
+ body.g .q>:not(span){padding:0}
+ body.g .q>.chips,body.g .q>.opts{align-self:stretch}
+ body.g .opts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%}
+ body.g .opts label{display:flex}body.g .opts span{width:100%;min-height:48px;display:flex;align-items:center;justify-content:center}
+ body.g #stepname{padding:8px 14px;font-size:11px}
+ body.g #steptitle{padding:12px 14px;font-size:clamp(24px,7.4vw,30px);line-height:1.05}
+ body.g #stepintro{padding:10px 14px;font-size:15px!important;line-height:1.45}
+ body.g .q>span,body.g .q.l>span{padding:12px 14px;font-size:15px}
+ body.g .q>div>input:not([type=range]):not([type=checkbox]):not([type=radio]),body.g .q>div>select,body.g .q>div>textarea{min-height:52px;padding:12px 14px}
+ body.g .consent{padding:14px;font-size:14px;gap:12px}body.g .consent input{width:22px;height:22px;flex:none}
+ body.g .actions{position:sticky;bottom:0;z-index:4;padding:10px 0 calc(10px + env(safe-area-inset-bottom));margin-top:0}
+ body.g .actions button{min-height:52px;font-size:16px}
+ body.g .lead{font-size:19px}
+ body.g header .wrap{gap:8px}
+ body.g .lang button{min-height:40px;padding:0 12px}body.g .burger{min-height:40px;width:44px}
+ body.g .street h2{font-size:24px}
+ body.g .unlock button{width:100%;justify-content:center;min-height:52px}
+ body.g #out .row button{flex:1 1 100%;justify-content:center}
+ body.g table.stack td{padding:10px 14px}
+}
